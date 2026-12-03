@@ -7,7 +7,7 @@
 // « modeles » / « declencheur » / « match » = expressions régulières testées sur « Marque Modèle » (ex. « Google Pixel 11 Pro XL 5G+ »).
 // odrArchive : ODR terminées à garder dans l'historique de l'outil « ODR » de Simultoo (nom, type, montant, debut, fin, lien, cibles, conditions).
 // lien: null = formulaire pas encore connu → la ligne s'affiche sans lien « formulaire ».
-// smartTv (03/12/2026) : prix des Smart TV Samsung (offres Livebox + Smart TV) relevés dans Basic, utilisés par Simultoo tant que le relevé TV d'OMNI est plus ancien.
+// smartTv (03/12/2026) : prix des Smart TV Samsung (offres Livebox + Smart TV) saisis à la main, utilisés par Simultoo tant que le relevé TV d'OMNI est plus ancien.
 window.PRIX_MANUEL = {
  "format": 1,
  "majLe": "2026-12-03",
@@ -20,7 +20,7 @@ window.PRIX_MANUEL = {
   "Formulaire ODR Privilège Android Orange (20074), push « Privilège Android 100 € » — photos de Mounir du 19/11/2026",
   "Formulaire ODR « Mobile Orange Merci » (20004), lu le 20/11/2026",
   "Formulaires ODR Objets connectés Orange, iPhone neuf et objets connectés Orange, Black Friday mobile Orange",
-  "Basic — fiche équipement Smart TV Samsung (EquipmentSheet/274) et « Promotions sur des Smart TV Samsung (03/12/2026) », photo de Mounir du 03/12/2026"
+  "Prix des Smart TV Samsung (offres Livebox + Smart TV) et « Promotions sur des Smart TV Samsung (03/12/2026) », transmis par Mounir le 03/12/2026"
  ],
  "bonusReprise": {
   "seuils": {
@@ -747,7 +747,7 @@ window.PRIX_MANUEL = {
  "regleSeuil": "« seuil » (ODR mobiles) : l'ODR n'est proposée que si le mobile coûte au moins ce montant après remises (remise salarié et MMV comprises, bonus reprise non déduit).",
  "smartTv": {
   "releveLe": "2026-12-03",
-  "source": "Basic — fiche équipement Smart TV Samsung (EquipmentSheet/274), photo de Mounir du 03/12/2026. Prix constatés hors promotion au 01/10/2026 sur le site du fournisseur.",
+  "source": "Saisie manuelle de Mounir du 03/12/2026. Prix constatés hors promotion au 01/10/2026 sur le site du fournisseur.",
   "regle": "Remplace les prix des Smart TV de prix-omni.js (même modèle, même taille) tant que le relevé TV d'OMNI est plus ancien que « releveLe » (module TV d'OMNI en panne depuis le 19/11/2026). Dès qu'OMNI relève de nouveau les TV, ses prix reprennent la main. « prix » = prix avec l'offre Livebox + Smart TV hors promo ; « prixConstate » = prix public sur internet ; une promo en cours remplace « prix ». Paiement en une fois sur les 1res factures internet, pas de remise salarié.",
   "tv": [
    {
