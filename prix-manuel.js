@@ -7,9 +7,10 @@
 // « modeles » / « declencheur » / « match » = expressions régulières testées sur « Marque Modèle » (ex. « Google Pixel 11 Pro XL 5G+ »).
 // odrArchive : ODR terminées à garder dans l'historique de l'outil « ODR » de Simultoo (nom, type, montant, debut, fin, lien, cibles, conditions).
 // lien: null = formulaire pas encore connu → la ligne s'affiche sans lien « formulaire ».
+// smartTv (03/12/2026) : prix des Smart TV Samsung (offres Livebox + Smart TV) relevés dans Basic, utilisés par Simultoo tant que le relevé TV d'OMNI est plus ancien.
 window.PRIX_MANUEL = {
  "format": 1,
- "majLe": "2026-11-20",
+ "majLe": "2026-12-03",
  "auteur": "Mounir (ajouts manuels, saisis par Claude)",
  "sources": [
   "Kit de com équipements Black Friday 2026 (DCGP, 06/11/2026) et ses 2 feuilles de calcul",
@@ -18,7 +19,8 @@ window.PRIX_MANUEL = {
   "Formulaire ODR Privilège Android Premium Orange (20101), push « Privilège Android 158 € » — photos de Mounir du 19/11/2026",
   "Formulaire ODR Privilège Android Orange (20074), push « Privilège Android 100 € » — photos de Mounir du 19/11/2026",
   "Formulaire ODR « Mobile Orange Merci » (20004), lu le 20/11/2026",
-  "Formulaires ODR Objets connectés Orange, iPhone neuf et objets connectés Orange, Black Friday mobile Orange"
+  "Formulaires ODR Objets connectés Orange, iPhone neuf et objets connectés Orange, Black Friday mobile Orange",
+  "Basic — fiche équipement Smart TV Samsung (EquipmentSheet/274) et « Promotions sur des Smart TV Samsung (03/12/2026) », photo de Mounir du 03/12/2026"
  ],
  "bonusReprise": {
   "seuils": {
@@ -742,5 +744,122 @@ window.PRIX_MANUEL = {
  ],
  "odrArchive": [],
  "regleCiblage": "« ciblage »: true = ODR réservée aux clients ciblés par un push : affichée dans le simulateur mais décochée par défaut, jamais déduite du prix de la liste.",
- "regleSeuil": "« seuil » (ODR mobiles) : l'ODR n'est proposée que si le mobile coûte au moins ce montant après remises (remise salarié et MMV comprises, bonus reprise non déduit)."
+ "regleSeuil": "« seuil » (ODR mobiles) : l'ODR n'est proposée que si le mobile coûte au moins ce montant après remises (remise salarié et MMV comprises, bonus reprise non déduit).",
+ "smartTv": {
+  "releveLe": "2026-12-03",
+  "source": "Basic — fiche équipement Smart TV Samsung (EquipmentSheet/274), photo de Mounir du 03/12/2026. Prix constatés hors promotion au 01/10/2026 sur le site du fournisseur.",
+  "regle": "Remplace les prix des Smart TV de prix-omni.js (même modèle, même taille) tant que le relevé TV d'OMNI est plus ancien que « releveLe » (module TV d'OMNI en panne depuis le 19/11/2026). Dès qu'OMNI relève de nouveau les TV, ses prix reprennent la main. « prix » = prix avec l'offre Livebox + Smart TV hors promo ; « prixConstate » = prix public sur internet ; une promo en cours remplace « prix ». Paiement en une fois sur les 1res factures internet, pas de remise salarié.",
+  "tv": [
+   {
+    "modele": "U7005H",
+    "gamme": "Crystal UHD",
+    "pouces": 43,
+    "prix": 79,
+    "prixConstate": 349
+   },
+   {
+    "modele": "U7005H",
+    "gamme": "Crystal UHD",
+    "pouces": 50,
+    "prix": 169,
+    "prixConstate": 429
+   },
+   {
+    "modele": "U7005H",
+    "gamme": "Crystal UHD",
+    "pouces": 55,
+    "prix": 229,
+    "prixConstate": 479
+   },
+   {
+    "modele": "U7005H",
+    "gamme": "Crystal UHD",
+    "pouces": 65,
+    "prix": 359,
+    "prixConstate": 579
+   },
+   {
+    "modele": "U7005H",
+    "gamme": "Crystal UHD",
+    "pouces": 75,
+    "prix": 539,
+    "prixConstate": 829
+   },
+   {
+    "modele": "M70H",
+    "gamme": "Mini LED",
+    "pouces": 43,
+    "prix": 169,
+    "prixConstate": 429
+   },
+   {
+    "modele": "M70H",
+    "gamme": "Mini LED",
+    "pouces": 50,
+    "prix": 249,
+    "prixConstate": 529
+   },
+   {
+    "modele": "M70H",
+    "gamme": "Mini LED",
+    "pouces": 55,
+    "prix": 279,
+    "prixConstate": 549
+   },
+   {
+    "modele": "M70H",
+    "gamme": "Mini LED",
+    "pouces": 65,
+    "prix": 429,
+    "prixConstate": 729
+   },
+   {
+    "modele": "M70H",
+    "gamme": "Mini LED",
+    "pouces": 75,
+    "prix": 619,
+    "prixConstate": 990
+   },
+   {
+    "modele": "S85H",
+    "gamme": "OLED",
+    "pouces": 55,
+    "prix": 799,
+    "prixConstate": 1490
+   },
+   {
+    "modele": "LS03HA",
+    "gamme": "The Frame",
+    "pouces": 55,
+    "prix": 549,
+    "prixConstate": 1390
+   }
+  ],
+  "promos": [
+   {
+    "nom": "Promotions sur des Smart TV Samsung (03/12/2026)",
+    "modele": "U7005H",
+    "pouces": 55,
+    "prix": 49,
+    "debut": "2026-12-03",
+    "fin": "2027-01-05"
+   },
+   {
+    "nom": "Promotions sur des Smart TV Samsung (03/12/2026)",
+    "modele": "M70H",
+    "pouces": 75,
+    "prix": 399,
+    "debut": "2026-12-03",
+    "fin": "2027-01-05"
+   },
+   {
+    "nom": "Promotions sur des Smart TV Samsung (03/12/2026) — prolongation de la promotion commencée le 10/11/2026",
+    "modele": "S85H",
+    "pouces": 55,
+    "prix": 649,
+    "debut": "2026-11-10",
+    "fin": "2027-01-05"
+   }
+  ]
+ }
 };
