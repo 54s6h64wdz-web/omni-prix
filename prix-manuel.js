@@ -7,6 +7,7 @@
 // « modeles » / « declencheur » / « match » = expressions régulières testées sur « Marque Modèle » (ex. « Google Pixel 11 Pro XL 5G+ »).
 // odrArchive : ODR terminées à garder dans l'historique de l'outil « ODR » de Simultoo (nom, type, montant, debut, fin, lien, cibles, conditions).
 // lien: null = formulaire pas encore connu → la ligne s'affiche sans lien « formulaire ».
+// articlesBoutique (03/12/2026) : EAN des articles maison (Zagg Ultra Eco, Configuration experte…) pour la douchette et les codes-barres de caisse.
 // smartTv (03/12/2026) : prix des Smart TV Samsung (offres Livebox + Smart TV) saisis à la main, utilisés par Simultoo tant que le relevé TV d'OMNI est plus ancien.
 window.PRIX_MANUEL = {
  "format": 1,
@@ -20,7 +21,8 @@ window.PRIX_MANUEL = {
   "Formulaire ODR Privilège Android Orange (20074), push « Privilège Android 100 € » — photos de Mounir du 19/11/2026",
   "Formulaire ODR « Mobile Orange Merci » (20004), lu le 20/11/2026",
   "Formulaires ODR Objets connectés Orange, iPhone neuf et objets connectés Orange, Black Friday mobile Orange",
-  "Prix des Smart TV Samsung (offres Livebox + Smart TV) et « Promotions sur des Smart TV Samsung (03/12/2026) », transmis par Mounir le 03/12/2026"
+  "Prix des Smart TV Samsung (offres Livebox + Smart TV) et « Promotions sur des Smart TV Samsung (03/12/2026) », transmis par Mounir le 03/12/2026",
+  "EAN des articles maison (étiquette Zagg Ultra Eco, Configuration experte mobile), transmis par Mounir le 03/12/2026"
  ],
  "bonusReprise": {
   "seuils": {
@@ -861,5 +863,22 @@ window.PRIX_MANUEL = {
     "fin": "2027-01-05"
    }
   ]
- }
+ },
+ "articlesBoutique": [
+  {
+   "id": "zagg",
+   "nom": "Protection écran Zagg Ultra Eco",
+   "ean": "0840390330376",
+   "sku": "200216195",
+   "prix": 34.99
+  },
+  {
+   "id": "config",
+   "modele": "experte",
+   "nom": "Configuration experte mobile",
+   "ean": "3561292278777",
+   "prix": 24
+  }
+ ],
+ "regleArticlesBoutique": "articlesBoutique : EAN des articles vendus en boutique hors catalogue du site (id = article du Simulateur smartphones : zagg, config, sac, coque, airtag… ; « modele » = variante : experte, flash, perso…). Sert à la douchette et à la feuille codes-barres « Passage en caisse » de Simultoo. « prix » pour mémoire : le prix utilisé reste celui du Simulateur."
 };
