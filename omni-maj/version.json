@@ -1,7 +1,7 @@
 {
- "version": "1.6.30",
- "zip": "omni-v1.6.30.zip",
- "sha256": "9999a7f82b729bf27199389d2ad49c1012f60af40afe4414b407c03fbbb4830d",
+ "version": "1.6.31",
+ "zip": "omni-v1.6.31.zip",
+ "sha256": "507769b0a8eeb95b05b1963f12ab8070b9085c49baf1ed3c03bba2a9d390a173",
  "date": "2026-12-03",
- "notes": "mise à jour automatique depuis GitHub (SMS MAJ, RETOUR, VERSION)"
+ "notes": "mise à jour cherchée avant le scraping du matin"
 }
