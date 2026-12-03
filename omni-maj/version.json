@@ -1,7 +1,7 @@
 {
-  "version": "1.6.32",
-  "zip": "omni-v1.6.32.zip",
-  "sha256": "721437cb09a7caaec470afb3f95723bf94d0cd0af10ec20ce3d8a6544ffdf817",
+  "version": "1.6.33",
+  "zip": "omni-v1.6.33.zip",
+  "sha256": "3f9d4bdc3d45e21e10d414028b3813889467ec1845c6ec98cc5994ed7c2ea1be",
   "date": "2026-12-03",
-  "notes": "test de mise à jour sans le programme zip (Pixel)"
+  "notes": "Smart TV relues (nouveau test d'éligibilité Orange) ; mise à jour : fichiers en lecture seule remplacés, retour automatique si la copie échoue"
 }
