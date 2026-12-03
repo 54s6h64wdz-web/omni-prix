@@ -869,8 +869,7 @@ window.PRIX_MANUEL = {
    "id": "zagg",
    "nom": "Protection écran Zagg Ultra Eco",
    "ean": "0840390330376",
-   "sku": "200216195",
-   "prix": 34.99
+    "prix": 34.99
   },
   {
    "id": "config",
