@@ -1,7 +1,7 @@
 {
- "version": "1.6.31",
- "zip": "omni-v1.6.31.zip",
- "sha256": "507769b0a8eeb95b05b1963f12ab8070b9085c49baf1ed3c03bba2a9d390a173",
- "date": "2026-12-03",
- "notes": "mise à jour cherchée avant le scraping du matin"
+  "version": "1.6.32",
+  "zip": "omni-v1.6.32.zip",
+  "sha256": "721437cb09a7caaec470afb3f95723bf94d0cd0af10ec20ce3d8a6544ffdf817",
+  "date": "2026-12-03",
+  "notes": "test de mise à jour sans le programme zip (Pixel)"
 }
