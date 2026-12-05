@@ -744,6 +744,312 @@ window.PRIX_MANUEL = {
     }
    ],
    "source": "Kit de com Black Friday 2026"
+  },
+  {
+   "id": "man-film-perso-zagg",
+   "categorie": "autres",
+   "nom": "Film de protection personnalisé ZAGG",
+   "marque": "ZAGG",
+   "prix": 49,
+   "cat": 49,
+   "prixReference": true,
+   "variantes": [
+    {
+     "ean": "0840390376923",
+     "couleur": "",
+     "nom": "Film de protection personnalisé ZAGG",
+     "dispo": true
+    }
+   ],
+   "source": "Panneau 3+1 (4e accessoire à 1 €) — absent du site ; prix hors pack de référence 49 € (saisie manuelle, à corriger si le vrai prix est connu)"
+  },
+  {
+   "id": "man-belkin-soundform-motion",
+   "categorie": "ecouteurs",
+   "nom": "Écouteurs Belkin SoundForm Motion",
+   "marque": "Belkin",
+   "prix": 49,
+   "cat": 49,
+   "prixReference": true,
+   "variantes": [
+    {
+     "ean": "0745883858002",
+     "couleur": "blanc",
+     "nom": "Écouteurs Belkin SoundForm Motion blanc",
+     "dispo": true
+    },
+    {
+     "ean": "0745883855117",
+     "couleur": "noir",
+     "nom": "Écouteurs Belkin SoundForm Motion noir",
+     "dispo": true
+    }
+   ],
+   "source": "Panneau 3+1 (4e accessoire à 1 €) — absent du site ; prix hors pack de référence 49 € (saisie manuelle, à corriger si le vrai prix est connu)"
+  },
+  {
+   "id": "man-belkin-soundform-rhythm",
+   "categorie": "ecouteurs",
+   "nom": "Écouteurs Belkin SoundForm Rhythm",
+   "marque": "Belkin",
+   "prix": 49,
+   "cat": 49,
+   "prixReference": true,
+   "variantes": [
+    {
+     "ean": "0745883878192",
+     "couleur": "noir",
+     "nom": "Écouteurs Belkin SoundForm Rhythm noir",
+     "dispo": true
+    }
+   ],
+   "source": "Panneau 3+1 (4e accessoire à 1 €) — absent du site ; prix hors pack de référence 49 € (saisie manuelle, à corriger si le vrai prix est connu)"
+  },
+  {
+   "id": "man-casque-energy-sistem",
+   "categorie": "ecouteurs",
+   "nom": "Casque Energy Sistem",
+   "marque": "Energy Sistem",
+   "prix": 49,
+   "cat": 49,
+   "prixReference": true,
+   "variantes": [
+    {
+     "ean": "8432426457700",
+     "couleur": "indigo",
+     "nom": "Casque Energy Sistem indigo",
+     "dispo": true
+    },
+    {
+     "ean": "8432426457694",
+     "couleur": "crème",
+     "nom": "Casque Energy Sistem crème",
+     "dispo": true
+    }
+   ],
+   "source": "Panneau 3+1 (4e accessoire à 1 €) — absent du site ; prix hors pack de référence 49 € (saisie manuelle, à corriger si le vrai prix est connu)"
+  },
+  {
+   "id": "man-casque-energy-sistem-style-3",
+   "categorie": "ecouteurs",
+   "nom": "Casque Energy Sistem Style 3",
+   "marque": "Energy Sistem",
+   "prix": 49,
+   "cat": 49,
+   "prixReference": true,
+   "variantes": [
+    {
+     "ean": "8432426453030",
+     "couleur": "gris",
+     "nom": "Casque Energy Sistem Style 3 gris",
+     "dispo": true
+    }
+   ],
+   "source": "Panneau 3+1 (4e accessoire à 1 €) — absent du site ; prix hors pack de référence 49 € (saisie manuelle, à corriger si le vrai prix est connu)"
+  },
+  {
+   "id": "man-casque-echo-stage",
+   "categorie": "ecouteurs",
+   "nom": "Casque ECHO Stage",
+   "marque": "Echo",
+   "prix": 49,
+   "cat": 49,
+   "prixReference": true,
+   "variantes": [
+    {
+     "ean": "3662515082338",
+     "couleur": "noir",
+     "nom": "Casque ECHO Stage noir",
+     "dispo": true
+    },
+    {
+     "ean": "3662515085773",
+     "couleur": "crème",
+     "nom": "Casque ECHO Stage crème",
+     "dispo": true
+    }
+   ],
+   "source": "Panneau 3+1 (4e accessoire à 1 €) — absent du site ; prix hors pack de référence 49 € (saisie manuelle, à corriger si le vrai prix est connu)"
+  },
+  {
+   "id": "man-enceinte-ledwood-cosmo-50",
+   "categorie": "enceintes",
+   "nom": "Enceinte Ledwood Cosmo 50",
+   "marque": "Ledwood",
+   "prix": 49,
+   "cat": 49,
+   "prixReference": true,
+   "variantes": [
+    {
+     "ean": "3666630008402",
+     "couleur": "",
+     "nom": "Enceinte Ledwood Cosmo 50",
+     "dispo": true
+    }
+   ],
+   "source": "Panneau 3+1 (4e accessoire à 1 €) — absent du site ; prix hors pack de référence 49 € (saisie manuelle, à corriger si le vrai prix est connu)"
+  },
+  {
+   "id": "man-enceinte-urban-box-2-radio",
+   "categorie": "enceintes",
+   "nom": "Enceinte Energy Sistem Urban Box 2 Radio",
+   "marque": "Energy Sistem",
+   "prix": 49,
+   "cat": 49,
+   "prixReference": true,
+   "variantes": [
+    {
+     "ean": "8432426453146",
+     "couleur": "gris",
+     "nom": "Enceinte Energy Sistem Urban Box 2 Radio gris",
+     "dispo": true
+    },
+    {
+     "ean": "8432426453153",
+     "couleur": "bleue",
+     "nom": "Enceinte Energy Sistem Urban Box 2 Radio bleue",
+     "dispo": true
+    }
+   ],
+   "source": "Panneau 3+1 (4e accessoire à 1 €) — absent du site ; prix hors pack de référence 49 € (saisie manuelle, à corriger si le vrai prix est connu)"
+  },
+  {
+   "id": "man-enceinte-urban-box-2",
+   "categorie": "enceintes",
+   "nom": "Enceinte Energy Sistem Urban Box 2",
+   "marque": "Energy Sistem",
+   "prix": 49,
+   "cat": 49,
+   "prixReference": true,
+   "variantes": [
+    {
+     "ean": "8432426452149",
+     "couleur": "noire",
+     "nom": "Enceinte Energy Sistem Urban Box 2 noire",
+     "dispo": true
+    },
+    {
+     "ean": "8432426459162",
+     "couleur": "bleue",
+     "nom": "Enceinte Energy Sistem Urban Box 2 bleue",
+     "dispo": true
+    },
+    {
+     "ean": "8432426459155",
+     "couleur": "bordeaux",
+     "nom": "Enceinte Energy Sistem Urban Box 2 bordeaux",
+     "dispo": true
+    }
+   ],
+   "source": "Panneau 3+1 (4e accessoire à 1 €) — absent du site ; prix hors pack de référence 49 € (saisie manuelle, à corriger si le vrai prix est connu)"
+  },
+  {
+   "id": "man-enceinte-urban-box",
+   "categorie": "enceintes",
+   "nom": "Enceinte Energy Sistem Urban Box",
+   "marque": "Energy Sistem",
+   "prix": 49,
+   "cat": 49,
+   "prixReference": true,
+   "variantes": [
+    {
+     "ean": "8432426449323",
+     "couleur": "noire",
+     "nom": "Enceinte Energy Sistem Urban Box noire",
+     "dispo": true
+    }
+   ],
+   "source": "Panneau 3+1 (4e accessoire à 1 €) — absent du site ; prix hors pack de référence 49 € (saisie manuelle, à corriger si le vrai prix est connu)"
+  },
+  {
+   "id": "man-lampe-lyvn-design",
+   "categorie": "autres",
+   "nom": "Lampe Energy Sistem Lyvn Design",
+   "marque": "Energy Sistem",
+   "prix": 49,
+   "cat": 49,
+   "prixReference": true,
+   "variantes": [
+    {
+     "ean": "8432426008018",
+     "couleur": "noire",
+     "nom": "Lampe Energy Sistem Lyvn Design noire",
+     "dispo": true
+    }
+   ],
+   "source": "Panneau 3+1 (4e accessoire à 1 €) — absent du site ; prix hors pack de référence 49 € (saisie manuelle, à corriger si le vrai prix est connu)"
+  },
+  {
+   "id": "man-jbl-vibe-flex",
+   "categorie": "ecouteurs",
+   "nom": "Écouteurs JBL Vibe Flex",
+   "marque": "JBL",
+   "prix": 99,
+   "cat": 99,
+   "prixReference": true,
+   "variantes": [
+    {
+     "ean": "6925281961687",
+     "couleur": "blancs",
+     "nom": "Écouteurs JBL Vibe Flex blancs",
+     "dispo": true
+    }
+   ],
+   "source": "Panneau 3+1 (4e accessoire à 19 €) — absent du site ; prix hors pack de référence 99 € (saisie manuelle, à corriger si le vrai prix est connu)"
+  },
+  {
+   "id": "man-jbl-wave-beam",
+   "categorie": "ecouteurs",
+   "nom": "Écouteurs JBL Wave Beam",
+   "marque": "JBL",
+   "prix": 99,
+   "cat": 99,
+   "prixReference": true,
+   "variantes": [
+    {
+     "ean": "6925281947100",
+     "couleur": "noirs",
+     "nom": "Écouteurs JBL Wave Beam noirs",
+     "dispo": true
+    }
+   ],
+   "source": "Panneau 3+1 (4e accessoire à 19 €) — absent du site ; prix hors pack de référence 99 € (saisie manuelle, à corriger si le vrai prix est connu)"
+  },
+  {
+   "id": "man-philips-neopix-110",
+   "categorie": "autres",
+   "nom": "Vidéoprojecteur Philips NeoPix 110",
+   "marque": "Philips",
+   "prix": 99,
+   "cat": 99,
+   "prixReference": true,
+   "variantes": [
+    {
+     "ean": "7640186967785",
+     "couleur": "",
+     "nom": "Vidéoprojecteur Philips NeoPix 110",
+     "dispo": true
+    }
+   ],
+   "source": "Panneau 3+1 (4e accessoire à 19 €) — absent du site ; prix hors pack de référence 99 € (saisie manuelle, à corriger si le vrai prix est connu)"
+  },
+  {
+   "id": "man-philips-neopix-100",
+   "categorie": "autres",
+   "nom": "Vidéoprojecteur Philips NeoPix 100",
+   "marque": "Philips",
+   "prix": 99,
+   "cat": 99,
+   "prixReference": true,
+   "variantes": [
+    {
+     "ean": "7640186960458",
+     "couleur": "",
+     "nom": "Vidéoprojecteur Philips NeoPix 100",
+     "dispo": true
+    }
+   ],
+   "source": "Panneau 3+1 (4e accessoire à 19 €) — absent du site ; prix hors pack de référence 99 € (saisie manuelle, à corriger si le vrai prix est connu)"
   }
  ],
  "odrArchive": [],
@@ -927,5 +1233,5 @@ window.PRIX_MANUEL = {
    {"ean": "7640186960458", "libelle": "VIDEOPROJ PHILIPS NEOPIX100", "prix": 19, "note": "nouveau (implantation Pack 3+1 du 05/12/2026, zone des articles à 19 €) — prix à confirmer"}
   ]
  },
- "reglePack31": "pack31 : articles du panneau 3+1 (EAN, libellé du panneau, prix comme 4e accessoire : 1 € ou 19 €). Le Simulateur smartphones retrouve l'article du catalogue en ligne par l'EAN (ou par « id » quand le coloris n'est pas en ligne) et lui met le badge « 3+1 » ; un article du panneau absent du catalogue, scanné à la douchette, devient l'« Accessoire bonus 3+1 » (1 € ou 19 €) avec le libellé du panneau. Remplace la liste fixe du simulateur."
+ "reglePack31": "pack31 : articles du panneau 3+1 (les articles absents du site sont aussi dans « accessoires » avec « prixReference »: true : 49 € hors pack pour ceux à 1 €, 99 € pour ceux à 19 €, tant que le vrai prix n'est pas connu) — détail : (EAN, libellé du panneau, prix comme 4e accessoire : 1 € ou 19 €). Le Simulateur smartphones retrouve l'article du catalogue en ligne par l'EAN (ou par « id » quand le coloris n'est pas en ligne) et lui met le badge « 3+1 » ; un article du panneau absent du catalogue, scanné à la douchette, devient l'« Accessoire bonus 3+1 » (1 € ou 19 €) avec le libellé du panneau. Remplace la liste fixe du simulateur."
 };
