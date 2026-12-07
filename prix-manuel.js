@@ -10,10 +10,10 @@
 // articlesBoutique (03/12/2026) : EAN des articles maison (Zagg Ultra Eco, Configuration experte…) pour la douchette et les codes-barres de caisse.
 // smartTv (03/12/2026) : prix des Smart TV Samsung (offres Livebox + Smart TV) saisis à la main, utilisés par Simultoo tant que le relevé TV d'OMNI est plus ancien.
 // pack31 (05/12/2026) : articles du panneau 3+1 (4e accessoire à 1 € ou 19 €) avec leurs EAN, pour le badge « 3+1 » et la douchette du Simulateur smartphones.
-// bonusReprise (07/12/2026) : grille du 03 au 16/12/2026 en « reference » (fait foi pour tous les mobiles pendant sa période) ; Sunset jusqu'au 05/01/2027.
+// bonusReprise (07/12/2026) : grille du 03 au 16/12/2026 ; Sunset jusqu'au 05/01/2027. fraicheur (08/12/2026) : bonus du site comptés seulement si relevés au dernier passage d'OMNI ; fin de vie après 7 jours d'absence.
 window.PRIX_MANUEL = {
  "format": 1,
- "majLe": "2026-12-07",
+ "majLe": "2026-12-08",
  "auteur": "Mounir (ajouts manuels, saisis par Claude)",
  "sources": [
   "Kit de com équipements Black Friday 2026 (DCGP, 06/11/2026) et ses 2 feuilles de calcul",
@@ -36,7 +36,7 @@ window.PRIX_MANUEL = {
    "reconditionne": 0
   },
   "maxParPanier": 2,
-  "regle": "1 bonus « smartphone » maximum par mobile acheté et mobile repris. Bonus accessoires et objets connectés : en boutique uniquement, seuls ou cumulables avec un bonus smartphone. v246 — Grille de référence : pendant la période d'une ligne « mobiles » avec « reference »: true, la grille fait foi pour TOUS les mobiles (neufs, ou reconditionnés si une ligne reconditionnée de référence est en cours) : un mobile de la grille prend son montant, un mobile absent de la grille n'a pas de bonus, même si orange.fr en affiche un. Hors grille de référence : le bonus affiché sur orange.fr (prix-omni.js) compte seulement si sa période « valable du … au … » couvre le jour même ; les autres lignes « mobiles » complètent les mobiles sans bonus sur le site. « sansSeuil » : mobiles achetés sans minimum de valeur pour le mobile repris (ex. Galaxy S25).",
+  "regle": "1 bonus « smartphone » maximum par mobile acheté et mobile repris. Bonus accessoires et objets connectés : en boutique uniquement (grille seulement), seuls ou cumulables avec un bonus smartphone. v247 — Fraîcheur : le bonus affiché sur orange.fr (prix-omni.js) compte seulement si la fiche a été relevée au dernier passage d'OMNI (passage de moins de « fraicheur.omniMaxHeures ») et que sa période « valable du … au … » couvre le jour même. Les lignes « mobiles » (grilles transmises par Mounir, avec leurs dates) confirment le bonus, ou le donnent quand la fiche n'est pas fraîche (mobile plus relevé). Site frais et grille différents : le montant le plus bas. Aucune source sûre : pas de bonus (« non confirmé ») — dans le doute, on annonce plus cher. « sansSeuil » : mobiles sans minimum de valeur pour le mobile repris — jamais pour un Samsung neuf (toujours un minimum).",
   "mobiles": [
    {
     "nom": "Bonus reprise Black Friday — reconditionnés",
@@ -61,7 +61,6 @@ window.PRIX_MANUEL = {
     "reconditionne": false,
     "debut": "2026-12-03",
     "fin": "2026-12-16",
-    "reference": true,
     "modeles": [
      "^Google Pixel 11 Pro Fold\\b",
      "^Google Pixel 11 Pro XL\\b"
@@ -74,7 +73,6 @@ window.PRIX_MANUEL = {
     "reconditionne": false,
     "debut": "2026-12-03",
     "fin": "2026-12-16",
-    "reference": true,
     "modeles": [
      "^Google Pixel 11 Pro(?!\\s*(Fold|XL))\\b",
      "^Oppo Find X10 Pro Max\\b"
@@ -87,7 +85,6 @@ window.PRIX_MANUEL = {
     "reconditionne": false,
     "debut": "2026-12-03",
     "fin": "2026-12-16",
-    "reference": true,
     "modeles": [
      "^Motorola (moto )?edge 70(?!\\s*fusion)\\b",
      "^Motorola (moto )?Signature\\b",
@@ -102,7 +99,6 @@ window.PRIX_MANUEL = {
     "reconditionne": false,
     "debut": "2026-12-03",
     "fin": "2026-12-16",
-    "reference": true,
     "modeles": [
      "^Xiaomi 17 Ultra\\b"
     ],
@@ -114,7 +110,6 @@ window.PRIX_MANUEL = {
     "reconditionne": false,
     "debut": "2026-12-03",
     "fin": "2026-12-16",
-    "reference": true,
     "modeles": [
      "^HONOR 600( 5G\\+?)?$",
      "^HONOR Magic ?8 Lite\\b",
@@ -137,7 +132,6 @@ window.PRIX_MANUEL = {
     "reconditionne": true,
     "debut": "2026-12-03",
     "fin": "2026-12-16",
-    "reference": true,
     "modeles": [
      "^Apple iPhone 1[345]( 5G\\+?)?$"
     ],
@@ -311,15 +305,6 @@ window.PRIX_MANUEL = {
     "modeles": [
      "^Samsung Galaxy S25( 5G\\+?)?$"
     ]
-   },
-   {
-    "nom": "Bonus Galaxy S25 sans minimum de valeur du mobile repris",
-    "debut": "2026-12-03",
-    "fin": "2026-12-16",
-    "modeles": [
-     "^Samsung Galaxy S25( 5G\\+?)?$"
-    ],
-    "source": "Grille des bonus reprise du 03 au 16/12/2026 transmise par Mounir le 07/12/2026"
    }
   ]
  },
@@ -1530,5 +1515,10 @@ window.PRIX_MANUEL = {
    }
   ]
  },
- "reglePack31": "pack31 : articles du panneau 3+1 (les articles absents du site sont aussi dans « accessoires » avec « prixReference »: true : 49 € hors pack pour ceux à 1 €, 99 € pour ceux à 19 €, tant que le vrai prix n'est pas connu) — détail : (EAN, libellé du panneau, prix comme 4e accessoire : 1 € ou 19 €). Le Simulateur smartphones retrouve l'article du catalogue en ligne par l'EAN (ou par « id » quand le coloris n'est pas en ligne) et lui met le badge « 3+1 » ; un article du panneau absent du catalogue, scanné à la douchette, devient l'« Accessoire bonus 3+1 » (1 € ou 19 €) avec le libellé du panneau. Remplace la liste fixe du simulateur."
+ "reglePack31": "pack31 : articles du panneau 3+1 (les articles absents du site sont aussi dans « accessoires » avec « prixReference »: true : 49 € hors pack pour ceux à 1 €, 99 € pour ceux à 19 €, tant que le vrai prix n'est pas connu) — détail : (EAN, libellé du panneau, prix comme 4e accessoire : 1 € ou 19 €). Le Simulateur smartphones retrouve l'article du catalogue en ligne par l'EAN (ou par « id » quand le coloris n'est pas en ligne) et lui met le badge « 3+1 » ; un article du panneau absent du catalogue, scanné à la douchette, devient l'« Accessoire bonus 3+1 » (1 € ou 19 €) avec le libellé du panneau. Remplace la liste fixe du simulateur.",
+ "fraicheur": {
+  "omniMaxHeures": 48,
+  "finDeVieJours": 7,
+  "regle": "omniMaxHeures : au-delà, les données d'orange.fr ne sont plus considérées comme fraîches (bonus du site non comptés sans grille). finDeVieJours : un mobile absent d'orange.fr depuis ce nombre de jours (dernier relevé de sa fiche) passe dans « Fin de vie / indisponible », tout en bas des listes."
+ }
 };
