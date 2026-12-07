@@ -10,9 +10,10 @@
 // articlesBoutique (03/12/2026) : EAN des articles maison (Zagg Ultra Eco, Configuration experte…) pour la douchette et les codes-barres de caisse.
 // smartTv (03/12/2026) : prix des Smart TV Samsung (offres Livebox + Smart TV) saisis à la main, utilisés par Simultoo tant que le relevé TV d'OMNI est plus ancien.
 // pack31 (05/12/2026) : articles du panneau 3+1 (4e accessoire à 1 € ou 19 €) avec leurs EAN, pour le badge « 3+1 » et la douchette du Simulateur smartphones.
+// bonusReprise (07/12/2026) : grille du 03 au 16/12/2026 en « reference » (fait foi pour tous les mobiles pendant sa période) ; Sunset jusqu'au 05/01/2027.
 window.PRIX_MANUEL = {
  "format": 1,
- "majLe": "2026-12-05",
+ "majLe": "2026-12-07",
  "auteur": "Mounir (ajouts manuels, saisis par Claude)",
  "sources": [
   "Kit de com équipements Black Friday 2026 (DCGP, 06/11/2026) et ses 2 feuilles de calcul",
@@ -24,7 +25,8 @@ window.PRIX_MANUEL = {
   "Formulaires ODR Objets connectés Orange, iPhone neuf et objets connectés Orange, Black Friday mobile Orange",
   "Prix des Smart TV Samsung (offres Livebox + Smart TV) et « Promotions sur des Smart TV Samsung (03/12/2026) », transmis par Mounir le 03/12/2026",
   "EAN des articles maison (étiquette Zagg Ultra Eco, Configuration experte mobile), transmis par Mounir le 03/12/2026",
-  "Panneau 3+1 (articles à 1 € et à 19 € comme 4e accessoire, avec leurs EAN), transmis par Mounir le 05/12/2026"
+  "Panneau 3+1 (articles à 1 € et à 19 € comme 4e accessoire, avec leurs EAN), transmis par Mounir le 05/12/2026",
+  "Grille des bonus reprise du 03 au 16/12/2026 (et opération Sunset jusqu'au 05/01/2027), transmise par Mounir le 07/12/2026"
  ],
  "bonusReprise": {
   "seuils": {
@@ -34,7 +36,7 @@ window.PRIX_MANUEL = {
    "reconditionne": 0
   },
   "maxParPanier": 2,
-  "regle": "1 bonus « smartphone » maximum par mobile acheté et mobile repris. Bonus accessoires et objets connectés : en boutique uniquement, seuls ou cumulables avec un bonus smartphone. Référence : le bonus reprise affiché sur orange.fr (prix-omni.js) ; les lignes « mobiles » ci-dessous ne servent que pour les mobiles sans bonus sur le site. « sansSeuil » : mobiles achetés sans minimum de valeur pour le mobile repris (ex. Galaxy S25 pendant le Black Friday).",
+  "regle": "1 bonus « smartphone » maximum par mobile acheté et mobile repris. Bonus accessoires et objets connectés : en boutique uniquement, seuls ou cumulables avec un bonus smartphone. v246 — Grille de référence : pendant la période d'une ligne « mobiles » avec « reference »: true, la grille fait foi pour TOUS les mobiles (neufs, ou reconditionnés si une ligne reconditionnée de référence est en cours) : un mobile de la grille prend son montant, un mobile absent de la grille n'a pas de bonus, même si orange.fr en affiche un. Hors grille de référence : le bonus affiché sur orange.fr (prix-omni.js) compte seulement si sa période « valable du … au … » couvre le jour même ; les autres lignes « mobiles » complètent les mobiles sans bonus sur le site. « sansSeuil » : mobiles achetés sans minimum de valeur pour le mobile repris (ex. Galaxy S25).",
   "mobiles": [
    {
     "nom": "Bonus reprise Black Friday — reconditionnés",
@@ -52,13 +54,102 @@ window.PRIX_MANUEL = {
      "^Apple iPhone 16( |$)(?!Pro|Plus|e)",
      "^Samsung Galaxy S23\\b(?! FE| Ultra| Plus)"
     ]
+   },
+   {
+    "nom": "Bonus reprise 200 € — Pixel 11 Pro Fold, 11 Pro XL",
+    "montant": 200,
+    "reconditionne": false,
+    "debut": "2026-12-03",
+    "fin": "2026-12-16",
+    "reference": true,
+    "modeles": [
+     "^Google Pixel 11 Pro Fold\\b",
+     "^Google Pixel 11 Pro XL\\b"
+    ],
+    "source": "Grille des bonus reprise du 03 au 16/12/2026 transmise par Mounir le 07/12/2026"
+   },
+   {
+    "nom": "Bonus reprise 150 € — Pixel 11 Pro, Find X10 Pro Max",
+    "montant": 150,
+    "reconditionne": false,
+    "debut": "2026-12-03",
+    "fin": "2026-12-16",
+    "reference": true,
+    "modeles": [
+     "^Google Pixel 11 Pro(?!\\s*(Fold|XL))\\b",
+     "^Oppo Find X10 Pro Max\\b"
+    ],
+    "source": "Grille des bonus reprise du 03 au 16/12/2026 transmise par Mounir le 07/12/2026"
+   },
+   {
+    "nom": "Bonus reprise 100 € — edge 70, Signature, Signature 27, Xiaomi 18 Pro Max, Pixel 11",
+    "montant": 100,
+    "reconditionne": false,
+    "debut": "2026-12-03",
+    "fin": "2026-12-16",
+    "reference": true,
+    "modeles": [
+     "^Motorola (moto )?edge 70(?!\\s*fusion)\\b",
+     "^Motorola (moto )?Signature\\b",
+     "^Xiaomi 18 Pro Max\\b",
+     "^Google Pixel 11(?!\\s*(Pro|a))\\b"
+    ],
+    "source": "Grille des bonus reprise du 03 au 16/12/2026 transmise par Mounir le 07/12/2026"
+   },
+   {
+    "nom": "Bonus reprise 80 € — Xiaomi 17 Ultra",
+    "montant": 80,
+    "reconditionne": false,
+    "debut": "2026-12-03",
+    "fin": "2026-12-16",
+    "reference": true,
+    "modeles": [
+     "^Xiaomi 17 Ultra\\b"
+    ],
+    "source": "Grille des bonus reprise du 03 au 16/12/2026 transmise par Mounir le 07/12/2026"
+   },
+   {
+    "nom": "Bonus reprise 50 € — Honor, Motorola, Xiaomi, Samsung, Pixel 10a",
+    "montant": 50,
+    "reconditionne": false,
+    "debut": "2026-12-03",
+    "fin": "2026-12-16",
+    "reference": true,
+    "modeles": [
+     "^HONOR 600( 5G\\+?)?$",
+     "^HONOR Magic ?8 Lite\\b",
+     "^Motorola (moto )?edge 70 fusion\\b",
+     "^Xiaomi 17T\\b",
+     "^Xiaomi 18 Pro(?!\\s*Max)\\b",
+     "^Xiaomi (REDMI )?Note 17 Pro\\b",
+     "^Samsung Galaxy Z Flip ?8\\b",
+     "^Samsung Galaxy Z Fold ?8\\b",
+     "^Samsung Galaxy S26\\b",
+     "^Samsung Galaxy A57\\b",
+     "^Samsung Galaxy S25( 5G\\+?)?$",
+     "^Google Pixel 10a\\b"
+    ],
+    "source": "Grille des bonus reprise du 03 au 16/12/2026 transmise par Mounir le 07/12/2026"
+   },
+   {
+    "nom": "Bonus reprise 50 € — iPhone 13, 14, 15 reconditionnés",
+    "montant": 50,
+    "reconditionne": true,
+    "debut": "2026-12-03",
+    "fin": "2026-12-16",
+    "reference": true,
+    "modeles": [
+     "^Apple iPhone 1[345]( 5G\\+?)?$"
+    ],
+    "source": "Grille des bonus reprise du 03 au 16/12/2026 transmise par Mounir le 07/12/2026",
+    "note": "REC IPH 13, REC IPH 14, REC IPH 15 (modèles de base)"
    }
   ],
   "sunset": {
    "nom": "Bonus reprise opération Sunset (mobile 2G repris)",
    "montant": 50,
    "debut": "2026-11-19",
-   "fin": "2026-12-02",
+   "fin": "2027-01-05",
    "condition": "Le mobile repris est un mobile 2G : pas de condition de valeur de reprise",
    "modeles": [
     "^MobiWire Hinto 2\\b",
@@ -70,7 +161,8 @@ window.PRIX_MANUEL = {
     "^HONOR X5c Plus\\b",
     "^Motorola moto g67\\b",
     "^Samsung Galaxy A17 5G\\b"
-   ]
+   ],
+   "source": "Opération Sunset jusqu'au 05/01/2027 (grilles du 19/11 et du 03/12 transmises par Mounir)"
   },
   "accessoires": [
    {
@@ -173,6 +265,42 @@ window.PRIX_MANUEL = {
      "acc-ecouteurs-samsung-galaxy-buds3-fe"
     ],
     "match": "Samsung Galaxy Buds\\s?(4 Pro|4|3 FE)\\b"
+   },
+   {
+    "nom": "Huawei Watch GT 7 Pro 46 mm (noir)",
+    "montant": 50,
+    "debut": "2026-12-03",
+    "fin": "2026-12-16",
+    "ids": [
+     "acc-huawei-watch-gt-7-pro-bluetooth"
+    ],
+    "match": "^Huawei Watch GT ?7 Pro",
+    "source": "Grille des bonus reprise du 03 au 16/12/2026 transmise par Mounir le 07/12/2026"
+   },
+   {
+    "nom": "Huawei Watch Fit 5 Pro (noir) / GT7 41 mm (rose)",
+    "montant": 30,
+    "debut": "2026-12-03",
+    "fin": "2026-12-16",
+    "ids": [
+     "acc-huawei-watch-fit-5-pro-bluetooth",
+     "acc-huawei-watch-gt7-bluetooth"
+    ],
+    "match": "^Huawei Watch (Fit 5 Pro|GT ?7(?! Pro))",
+    "source": "Grille des bonus reprise du 03 au 16/12/2026 transmise par Mounir le 07/12/2026"
+   },
+   {
+    "nom": "Galaxy Buds4 Pro / Buds4 / Buds3 FE",
+    "montant": 30,
+    "debut": "2026-12-03",
+    "fin": "2026-12-16",
+    "ids": [
+     "acc-ecouteurs-samsung-galaxy-buds4-pro",
+     "acc-ecouteurs-samsung-galaxy-buds4",
+     "acc-ecouteurs-samsung-galaxy-buds3-fe"
+    ],
+    "match": "Samsung Galaxy Buds\\s?(4 Pro|4|3 FE)\\b",
+    "source": "Grille des bonus reprise du 03 au 16/12/2026 transmise par Mounir le 07/12/2026"
    }
   ],
   "sansSeuil": [
@@ -183,6 +311,15 @@ window.PRIX_MANUEL = {
     "modeles": [
      "^Samsung Galaxy S25( 5G\\+?)?$"
     ]
+   },
+   {
+    "nom": "Bonus Galaxy S25 sans minimum de valeur du mobile repris",
+    "debut": "2026-12-03",
+    "fin": "2026-12-16",
+    "modeles": [
+     "^Samsung Galaxy S25( 5G\\+?)?$"
+    ],
+    "source": "Grille des bonus reprise du 03 au 16/12/2026 transmise par Mounir le 07/12/2026"
    }
   ]
  },
@@ -1177,7 +1314,7 @@ window.PRIX_MANUEL = {
    "id": "zagg",
    "nom": "Protection écran Zagg Ultra Eco",
    "ean": "0840390330376",
-    "prix": 34.99
+   "prix": 34.99
   },
   {
    "id": "config",
@@ -1192,45 +1329,205 @@ window.PRIX_MANUEL = {
   "source": "Panneau 3+1 transmis par Mounir le 05/12/2026 (le plus récent connu ; articles « soldes 24 juin » : panneau de juin 2026 ; + implantation Pack 3+1 et liste « produits non implantés disponibles » du 05/12/2026)",
   "majLe": "2026-12-05",
   "articles": [
-   {"ean": "0745883898930", "libelle": "BATT 30W 20A BELKIN NOIR", "prix": 1},
-   {"ean": "0745883898947", "libelle": "BATT 30W 20A BELKIN BLEU", "prix": 1, "id": "acc-batterie-externe-belkin-power-delivery-20-000-mah-et-30w"},
-   {"ean": "0840390330390", "libelle": "CHARGEUR MAGSAFE MOPHIE", "prix": 1},
-   {"ean": "0840390376923", "libelle": "FILM PERSO ZAGG", "prix": 1},
-   {"ean": "3571211513001", "libelle": "BATT MAG 5000MAH FORCE G", "prix": 1},
-   {"ean": "3571211525141", "libelle": "BATT MAG 5000MAH FORCE N", "prix": 1},
-   {"ean": "3571211525172", "libelle": "BATT MAG 5000MAH FORCE R", "prix": 1},
-   {"ean": "3662515082116", "libelle": "MONTRE ECHO RAINBOW NOIR", "prix": 1},
-   {"ean": "3662515082109", "libelle": "MONTRE ECHO RAINBOW ROSE", "prix": 1},
-   {"ean": "3662515085803", "libelle": "MONTRE ECHO NYLON BLEUE", "prix": 1},
-   {"ean": "3662515085810", "libelle": "MONTRE ECHO NYLON TITANE", "prix": 1},
-   {"ean": "0745883858002", "libelle": "ECOUT BELKIN MOTION BLA", "prix": 1},
-   {"ean": "0745883855117", "libelle": "ECOUT BELKIN MOTION NOI", "prix": 1},
-   {"ean": "0745883919505", "libelle": "ECOUT BELKIN RHYTHM 2 NO", "prix": 1},
-   {"ean": "0745883929702", "libelle": "ECOUT BELKIN RHYTHM 2 BL", "prix": 1},
-   {"ean": "0745883878192", "libelle": "ECOUT BELKIN RYTHM NOIR", "prix": 1, "note": "liste « produits non implantés disponibles » du 05/12/2026"},
-   {"ean": "8432426457700", "libelle": "CASQ ENERGY SYSTEM INDIG", "prix": 1},
-   {"ean": "8432426457694", "libelle": "CASQ ENERGY SYSTEM CREME", "prix": 1},
-   {"ean": "3662515082338", "libelle": "CASQUE ECHO STAGE NOIR", "prix": 1},
-   {"ean": "3662515085773", "libelle": "CASQUE ECHO STAGE CREME", "prix": 1},
-   {"ean": "8432426453030", "libelle": "CASQ ENERGSIST STYLE3 GR", "prix": 1},
-   {"ean": "3666630008402", "libelle": "ENCEIN LEDWOOD COSMO 50", "prix": 1},
-   {"ean": "3662515082345", "libelle": "ENCEIN ECHO TRIANGUL NOI", "prix": 1},
-   {"ean": "3662515085711", "libelle": "ENCEIN ECHO TRIANGUL BLE", "prix": 1},
-   {"ean": "8432426453146", "libelle": "ENCEIN URBAN BOX2 RAD GR", "prix": 1},
-   {"ean": "8432426453153", "libelle": "ENCEIN URBAN BOX2 RAD BL", "prix": 1},
-   {"ean": "8432426452149", "libelle": "ENCEINTE URBAN BOX 2 NO", "prix": 1},
-   {"ean": "8432426459162", "libelle": "ENCEINTE URBAN BOX 2 BLE", "prix": 1},
-   {"ean": "8432426459155", "libelle": "ENCEINTE URBAN BOX 2 BOR", "prix": 1},
-   {"ean": "8432426449323", "libelle": "ENCEINTE URBAN BOX NOIR", "prix": 1},
-   {"ean": "8432426008018", "libelle": "LAMPE LYVN DESIGN NOIR", "prix": 1},
-   {"ean": "4895173323966", "libelle": "MONTRE ICE SMART 2 NOIR", "prix": 19},
-   {"ean": "4895173323980", "libelle": "MONTRE ICE SMART 2 BLANC", "prix": 19},
-   {"ean": "3662515086213", "libelle": "MONTRE ECHO RAINBO GPS N", "prix": 19},
-   {"ean": "6925281961687", "libelle": "ECOUT JBL VIBE FLEX BLAN", "prix": 19},
-   {"ean": "6925281947100", "libelle": "ECOUT JBL WAVE BEAM NOI", "prix": 19},
-   {"ean": "0840056191341", "libelle": "CHARG MAGSAF 3EN1 MOPHIE", "prix": 19},
-   {"ean": "7640186967785", "libelle": "VIDEOPROJ PHIL NEOPIX110", "prix": 19, "note": "fin de vie (implantation du 05/12/2026)"},
-   {"ean": "7640186960458", "libelle": "VIDEOPROJ PHILIPS NEOPIX100", "prix": 19, "note": "nouveau (implantation Pack 3+1 du 05/12/2026, zone des articles à 19 €) — prix à confirmer"}
+   {
+    "ean": "0745883898930",
+    "libelle": "BATT 30W 20A BELKIN NOIR",
+    "prix": 1
+   },
+   {
+    "ean": "0745883898947",
+    "libelle": "BATT 30W 20A BELKIN BLEU",
+    "prix": 1,
+    "id": "acc-batterie-externe-belkin-power-delivery-20-000-mah-et-30w"
+   },
+   {
+    "ean": "0840390330390",
+    "libelle": "CHARGEUR MAGSAFE MOPHIE",
+    "prix": 1
+   },
+   {
+    "ean": "0840390376923",
+    "libelle": "FILM PERSO ZAGG",
+    "prix": 1
+   },
+   {
+    "ean": "3571211513001",
+    "libelle": "BATT MAG 5000MAH FORCE G",
+    "prix": 1
+   },
+   {
+    "ean": "3571211525141",
+    "libelle": "BATT MAG 5000MAH FORCE N",
+    "prix": 1
+   },
+   {
+    "ean": "3571211525172",
+    "libelle": "BATT MAG 5000MAH FORCE R",
+    "prix": 1
+   },
+   {
+    "ean": "3662515082116",
+    "libelle": "MONTRE ECHO RAINBOW NOIR",
+    "prix": 1
+   },
+   {
+    "ean": "3662515082109",
+    "libelle": "MONTRE ECHO RAINBOW ROSE",
+    "prix": 1
+   },
+   {
+    "ean": "3662515085803",
+    "libelle": "MONTRE ECHO NYLON BLEUE",
+    "prix": 1
+   },
+   {
+    "ean": "3662515085810",
+    "libelle": "MONTRE ECHO NYLON TITANE",
+    "prix": 1
+   },
+   {
+    "ean": "0745883858002",
+    "libelle": "ECOUT BELKIN MOTION BLA",
+    "prix": 1
+   },
+   {
+    "ean": "0745883855117",
+    "libelle": "ECOUT BELKIN MOTION NOI",
+    "prix": 1
+   },
+   {
+    "ean": "0745883919505",
+    "libelle": "ECOUT BELKIN RHYTHM 2 NO",
+    "prix": 1
+   },
+   {
+    "ean": "0745883929702",
+    "libelle": "ECOUT BELKIN RHYTHM 2 BL",
+    "prix": 1
+   },
+   {
+    "ean": "0745883878192",
+    "libelle": "ECOUT BELKIN RYTHM NOIR",
+    "prix": 1,
+    "note": "liste « produits non implantés disponibles » du 05/12/2026"
+   },
+   {
+    "ean": "8432426457700",
+    "libelle": "CASQ ENERGY SYSTEM INDIG",
+    "prix": 1
+   },
+   {
+    "ean": "8432426457694",
+    "libelle": "CASQ ENERGY SYSTEM CREME",
+    "prix": 1
+   },
+   {
+    "ean": "3662515082338",
+    "libelle": "CASQUE ECHO STAGE NOIR",
+    "prix": 1
+   },
+   {
+    "ean": "3662515085773",
+    "libelle": "CASQUE ECHO STAGE CREME",
+    "prix": 1
+   },
+   {
+    "ean": "8432426453030",
+    "libelle": "CASQ ENERGSIST STYLE3 GR",
+    "prix": 1
+   },
+   {
+    "ean": "3666630008402",
+    "libelle": "ENCEIN LEDWOOD COSMO 50",
+    "prix": 1
+   },
+   {
+    "ean": "3662515082345",
+    "libelle": "ENCEIN ECHO TRIANGUL NOI",
+    "prix": 1
+   },
+   {
+    "ean": "3662515085711",
+    "libelle": "ENCEIN ECHO TRIANGUL BLE",
+    "prix": 1
+   },
+   {
+    "ean": "8432426453146",
+    "libelle": "ENCEIN URBAN BOX2 RAD GR",
+    "prix": 1
+   },
+   {
+    "ean": "8432426453153",
+    "libelle": "ENCEIN URBAN BOX2 RAD BL",
+    "prix": 1
+   },
+   {
+    "ean": "8432426452149",
+    "libelle": "ENCEINTE URBAN BOX 2 NO",
+    "prix": 1
+   },
+   {
+    "ean": "8432426459162",
+    "libelle": "ENCEINTE URBAN BOX 2 BLE",
+    "prix": 1
+   },
+   {
+    "ean": "8432426459155",
+    "libelle": "ENCEINTE URBAN BOX 2 BOR",
+    "prix": 1
+   },
+   {
+    "ean": "8432426449323",
+    "libelle": "ENCEINTE URBAN BOX NOIR",
+    "prix": 1
+   },
+   {
+    "ean": "8432426008018",
+    "libelle": "LAMPE LYVN DESIGN NOIR",
+    "prix": 1
+   },
+   {
+    "ean": "4895173323966",
+    "libelle": "MONTRE ICE SMART 2 NOIR",
+    "prix": 19
+   },
+   {
+    "ean": "4895173323980",
+    "libelle": "MONTRE ICE SMART 2 BLANC",
+    "prix": 19
+   },
+   {
+    "ean": "3662515086213",
+    "libelle": "MONTRE ECHO RAINBO GPS N",
+    "prix": 19
+   },
+   {
+    "ean": "6925281961687",
+    "libelle": "ECOUT JBL VIBE FLEX BLAN",
+    "prix": 19
+   },
+   {
+    "ean": "6925281947100",
+    "libelle": "ECOUT JBL WAVE BEAM NOI",
+    "prix": 19
+   },
+   {
+    "ean": "0840056191341",
+    "libelle": "CHARG MAGSAF 3EN1 MOPHIE",
+    "prix": 19
+   },
+   {
+    "ean": "7640186967785",
+    "libelle": "VIDEOPROJ PHIL NEOPIX110",
+    "prix": 19,
+    "note": "fin de vie (implantation du 05/12/2026)"
+   },
+   {
+    "ean": "7640186960458",
+    "libelle": "VIDEOPROJ PHILIPS NEOPIX100",
+    "prix": 19,
+    "note": "nouveau (implantation Pack 3+1 du 05/12/2026, zone des articles à 19 €) — prix à confirmer"
+   }
   ]
  },
  "reglePack31": "pack31 : articles du panneau 3+1 (les articles absents du site sont aussi dans « accessoires » avec « prixReference »: true : 49 € hors pack pour ceux à 1 €, 99 € pour ceux à 19 €, tant que le vrai prix n'est pas connu) — détail : (EAN, libellé du panneau, prix comme 4e accessoire : 1 € ou 19 €). Le Simulateur smartphones retrouve l'article du catalogue en ligne par l'EAN (ou par « id » quand le coloris n'est pas en ligne) et lui met le badge « 3+1 » ; un article du panneau absent du catalogue, scanné à la douchette, devient l'« Accessoire bonus 3+1 » (1 € ou 19 €) avec le libellé du panneau. Remplace la liste fixe du simulateur."
