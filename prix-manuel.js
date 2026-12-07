@@ -36,7 +36,7 @@ window.PRIX_MANUEL = {
    "reconditionne": 0
   },
   "maxParPanier": 2,
-  "regle": "1 bonus « smartphone » maximum par mobile acheté et mobile repris. Bonus accessoires et objets connectés : en boutique uniquement (grille seulement), seuls ou cumulables avec un bonus smartphone. v247 — Fraîcheur : le bonus affiché sur orange.fr (prix-omni.js) compte seulement si la fiche a été relevée au dernier passage d'OMNI (passage de moins de « fraicheur.omniMaxHeures ») et que sa période « valable du … au … » couvre le jour même. Les lignes « mobiles » (grilles transmises par Mounir, avec leurs dates) confirment le bonus, ou le donnent quand la fiche n'est pas fraîche (mobile plus relevé). Site frais et grille différents : le montant le plus bas. Aucune source sûre : pas de bonus (« non confirmé ») — dans le doute, on annonce plus cher. « sansSeuil » : mobiles sans minimum de valeur pour le mobile repris — jamais pour un Samsung neuf (toujours un minimum).",
+  "regle": "1 bonus « smartphone » maximum par mobile acheté et mobile repris. Bonus accessoires et objets connectés : en boutique uniquement (grille seulement), seuls ou cumulables avec un bonus smartphone. v247/v248 — Fraîcheur : le bonus affiché sur orange.fr (prix-omni.js) compte si sa période « valable du … au … » couvre le jour même, même si la fiche n'est plus relevée ou si la grille suivante n'est pas arrivée ; sans période affichée, seulement si la fiche a été relevée au dernier passage d'OMNI (passage de moins de « fraicheur.omniMaxHeures »). Les lignes « mobiles » (grilles transmises par Mounir, avec leurs dates) confirment le bonus, ou le donnent quand la fiche n'est pas fraîche (mobile plus relevé). Site frais et grille différents : le montant le plus bas. Aucune source sûre : pas de bonus (« non confirmé ») — dans le doute, on annonce plus cher. « sansSeuil » : mobiles sans minimum de valeur pour le mobile repris — jamais pour un Samsung neuf (toujours un minimum).",
   "mobiles": [
    {
     "nom": "Bonus reprise Black Friday — reconditionnés",
@@ -1519,6 +1519,6 @@ window.PRIX_MANUEL = {
  "fraicheur": {
   "omniMaxHeures": 48,
   "finDeVieJours": 7,
-  "regle": "omniMaxHeures : au-delà, les données d'orange.fr ne sont plus considérées comme fraîches (bonus du site non comptés sans grille). finDeVieJours : un mobile absent d'orange.fr depuis ce nombre de jours (dernier relevé de sa fiche) passe dans « Fin de vie / indisponible », tout en bas des listes."
+  "regle": "omniMaxHeures : au-delà, un bonus d'orange.fr SANS période affichée n'est plus compté (sans grille) ; un bonus avec période « valable du … au … » compte jusqu'à sa fin. finDeVieJours : un mobile absent d'orange.fr depuis ce nombre de jours (dernier relevé de sa fiche) passe dans « Fin de vie / indisponible », tout en bas des listes."
  }
 };
