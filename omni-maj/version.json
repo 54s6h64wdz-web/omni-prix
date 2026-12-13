@@ -1,7 +1,7 @@
 {
-  "version": "1.6.33",
-  "zip": "omni-v1.6.33.zip",
-  "sha256": "3f9d4bdc3d45e21e10d414028b3813889467ec1845c6ec98cc5994ed7c2ea1be",
-  "date": "2026-12-03",
-  "notes": "Smart TV relues (nouveau test d'éligibilité Orange) ; mise à jour : fichiers en lecture seule remplacés, retour automatique si la copie échoue"
+  "version": "1.6.34",
+  "zip": "omni-v1.6.34.zip",
+  "sha256": "6cae04833dccd26c1a4faab69516a8dd5af8c1f504458d499a011ad50fd32443",
+  "date": "2026-12-13",
+  "notes": "Historique des prix (mobiles et accessoires) tenu par OMNI et publié chaque matin dans prix-historique.js ; un prix à 0 € = pas de donnée"
 }
