@@ -13,7 +13,7 @@
 // bonusReprise (07/12/2026) : grille du 03 au 16/12/2026 ; Sunset jusqu'au 05/01/2027. fraicheur (08/12/2026) : bonus du site comptés seulement si relevés au dernier passage d'OMNI ; fin de vie après 7 jours d'absence.
 window.PRIX_MANUEL = {
  "format": 1,
- "majLe": "2026-12-08",
+ "majLe": "2026-12-17",
  "auteur": "Mounir (ajouts manuels, saisis par Claude)",
  "sources": [
   "Kit de com équipements Black Friday 2026 (DCGP, 06/11/2026) et ses 2 feuilles de calcul",
@@ -26,7 +26,8 @@ window.PRIX_MANUEL = {
   "Prix des Smart TV Samsung (offres Livebox + Smart TV) et « Promotions sur des Smart TV Samsung (03/12/2026) », transmis par Mounir le 03/12/2026",
   "EAN des articles maison (étiquette Zagg Ultra Eco, Configuration experte mobile), transmis par Mounir le 03/12/2026",
   "Panneau 3+1 (articles à 1 € et à 19 € comme 4e accessoire, avec leurs EAN), transmis par Mounir le 05/12/2026",
-  "Grille des bonus reprise du 03 au 16/12/2026 (et opération Sunset jusqu'au 05/01/2027), transmise par Mounir le 07/12/2026"
+  "Grille des bonus reprise du 03 au 16/12/2026 (et opération Sunset jusqu'au 05/01/2027), transmise par Mounir le 07/12/2026",
+  "Grille des bonus reprise du 17/12/2026 au 05/01/2027 et bonus exceptionnel du 11/12/2026 au 05/01/2027, transmis par Mounir le 17/12/2026"
  ],
  "bonusReprise": {
   "seuils": {
@@ -36,7 +37,7 @@ window.PRIX_MANUEL = {
    "reconditionne": 0
   },
   "maxParPanier": 2,
-  "regle": "1 bonus « smartphone » maximum par mobile acheté et mobile repris. Bonus accessoires et objets connectés : en boutique uniquement (grille seulement), seuls ou cumulables avec un bonus smartphone. v247/v248 — Fraîcheur : le bonus affiché sur orange.fr (prix-omni.js) compte si sa période « valable du … au … » couvre le jour même, même si la fiche n'est plus relevée ou si la grille suivante n'est pas arrivée ; sans période affichée, seulement si la fiche a été relevée au dernier passage d'OMNI (passage de moins de « fraicheur.omniMaxHeures »). Les lignes « mobiles » (grilles transmises par Mounir, avec leurs dates) confirment le bonus, ou le donnent quand la fiche n'est pas fraîche (mobile plus relevé). Site frais et grille différents : le montant le plus bas. Aucune source sûre : pas de bonus (« non confirmé ») — dans le doute, on annonce plus cher. « sansSeuil » : mobiles sans minimum de valeur pour le mobile repris — jamais pour un Samsung neuf (toujours un minimum).",
+  "regle": "1 bonus « smartphone » maximum par mobile acheté et mobile repris. Bonus accessoires et objets connectés : en boutique uniquement (grille seulement), seuls ou cumulables avec un bonus smartphone. v247/v248 — Fraîcheur : le bonus affiché sur orange.fr (prix-omni.js) compte si sa période « valable du … au … » couvre le jour même, même si la fiche n'est plus relevée ou si la grille suivante n'est pas arrivée ; sans période affichée, seulement si la fiche a été relevée au dernier passage d'OMNI (passage de moins de « fraicheur.omniMaxHeures »). Les lignes « mobiles » (grilles transmises par Mounir, avec leurs dates) confirment le bonus, ou le donnent quand la fiche n'est pas fraîche (mobile plus relevé). Site frais et grille différents : le montant le plus bas. Aucune source sûre : pas de bonus (« non confirmé ») — dans le doute, on annonce plus cher. « sansSeuil » : mobiles sans minimum de valeur pour le mobile repris — jamais pour un Samsung neuf (toujours un minimum), sauf exception écrite sur la grille officielle (« samsungNeuf »: true, ex. Galaxy A37 / A57 du 11/12/2026 au 05/01/2027).",
   "mobiles": [
    {
     "nom": "Bonus reprise Black Friday — reconditionnés",
@@ -137,6 +138,131 @@ window.PRIX_MANUEL = {
     ],
     "source": "Grille des bonus reprise du 03 au 16/12/2026 transmise par Mounir le 07/12/2026",
     "note": "REC IPH 13, REC IPH 14, REC IPH 15 (modèles de base)"
+   },
+   {
+    "nom": "Bonus reprise 200 € — Pixel 11 Pro Fold, 11 Pro XL, Xiaomi 18 Pro Max",
+    "montant": 200,
+    "reconditionne": false,
+    "debut": "2026-12-17",
+    "fin": "2027-01-05",
+    "modeles": [
+     "^Google Pixel 11 Pro Fold\\b",
+     "^Google Pixel 11 Pro XL\\b",
+     "^Xiaomi 18 Pro Max\\b"
+    ],
+    "source": "Grille des bonus reprise du 17/12/2026 au 05/01/2027 transmise par Mounir le 17/12/2026"
+   },
+   {
+    "nom": "Bonus reprise 150 € — Pixel 11 Pro, Find X10 Pro Max",
+    "montant": 150,
+    "reconditionne": false,
+    "debut": "2026-12-17",
+    "fin": "2027-01-05",
+    "modeles": [
+     "^Google Pixel 11 Pro(?!\\s*(Fold|XL))\\b",
+     "^Oppo Find X10 Pro Max\\b"
+    ],
+    "source": "Grille des bonus reprise du 17/12/2026 au 05/01/2027 transmise par Mounir le 17/12/2026"
+   },
+   {
+    "nom": "Bonus reprise 100 € — edge 70, Signature, Signature 27, Xiaomi 18 Pro, Pixel 11",
+    "montant": 100,
+    "reconditionne": false,
+    "debut": "2026-12-17",
+    "fin": "2027-01-05",
+    "modeles": [
+     "^Motorola (moto )?edge 70(?!\\s*fusion)\\b",
+     "^Motorola (moto )?Signature\\b",
+     "^Xiaomi 18 Pro(?!\\s*Max)\\b",
+     "^Google Pixel 11(?!\\s*(Pro|a))\\b"
+    ],
+    "source": "Grille des bonus reprise du 17/12/2026 au 05/01/2027 transmise par Mounir le 17/12/2026"
+   },
+   {
+    "nom": "Bonus reprise 80 € — Xiaomi 17 Ultra",
+    "montant": 80,
+    "reconditionne": false,
+    "debut": "2026-12-17",
+    "fin": "2027-01-05",
+    "modeles": [
+     "^Xiaomi 17 Ultra\\b"
+    ],
+    "source": "Grille des bonus reprise du 17/12/2026 au 05/01/2027 transmise par Mounir le 17/12/2026"
+   },
+   {
+    "nom": "Bonus reprise 50 € — Honor, Motorola, Xiaomi, Samsung, Pixel 10a",
+    "montant": 50,
+    "reconditionne": false,
+    "debut": "2026-12-17",
+    "fin": "2027-01-05",
+    "modeles": [
+     "^HONOR 600( 5G\\+?)?$",
+     "^HONOR Magic ?8 Lite\\b",
+     "^Motorola (moto )?edge 70 fusion\\b",
+     "^Xiaomi 17T\\b",
+     "^Xiaomi (REDMI )?Note 17 Pro\\b",
+     "^Samsung Galaxy Z Flip ?8\\b",
+     "^Samsung Galaxy Z Fold ?8\\b",
+     "^Samsung Galaxy S26\\b",
+     "^Google Pixel 10a\\b"
+    ],
+    "source": "Grille des bonus reprise du 17/12/2026 au 05/01/2027 transmise par Mounir le 17/12/2026",
+    "note": "HON 600, HON MAGIC8LIT ; MOT EDGE70FUS ; Xiaomi 17T, 17T Pro, Redmi Note 17 Pro Max, Redmi Note 17 Pro 5G ; Z Flip8, Z Fold8, Z Fold8 Ultra, S26, S26 Plus, S26 Ultra, S26 FE ; Pixel 10A. Le Galaxy A57 passe au bonus exceptionnel (100 €)."
+   },
+   {
+    "nom": "Bonus reprise 50 € — iPhone 15 reconditionné",
+    "montant": 50,
+    "reconditionne": true,
+    "debut": "2026-12-17",
+    "fin": "2027-01-05",
+    "modeles": [
+     "^Apple iPhone 15( 5G\\+?)?$"
+    ],
+    "source": "Grille des bonus reprise du 17/12/2026 au 05/01/2027 transmise par Mounir le 17/12/2026",
+    "note": "REC IPH 15 (modèle de base) — les REC IPH 13 et 14 ne sont plus dans la grille"
+   },
+   {
+    "nom": "Bonus exceptionnel 50 € — iPhone neufs",
+    "montant": 50,
+    "reconditionne": false,
+    "debut": "2026-12-11",
+    "fin": "2027-01-05",
+    "modeles": [
+     "^Apple iPhone Duo\\b",
+     "^Apple iPhone 18 Pro\\b",
+     "^Apple iPhone 17 Pro\\b",
+     "^Apple iPhone Air\\b",
+     "^Apple iPhone 17( 5G\\+?)?$",
+     "^Apple iPhone 17e\\b",
+     "^Apple iPhone 16( 5G\\+?)?$",
+     "^Apple iPhone 16e\\b"
+    ],
+    "source": "Bonus exceptionnel du 11/12/2026 au 05/01/2027 transmis par Mounir le 17/12/2026",
+    "note": "IPH Duo, 18 Pro Max, 18 Pro, 17 Pro Max, 17 Pro, Air, 17, 17e, 16, 16e — mobile repris d'une valeur de 10 € et plus"
+   },
+   {
+    "nom": "Bonus exceptionnel 50 € — Galaxy A37",
+    "montant": 50,
+    "reconditionne": false,
+    "debut": "2026-12-11",
+    "fin": "2027-01-05",
+    "modeles": [
+     "^Samsung Galaxy A37\\b"
+    ],
+    "source": "Bonus exceptionnel du 11/12/2026 au 05/01/2027 transmis par Mounir le 17/12/2026",
+    "note": "Sans minimum de valeur pour le mobile repris (voir sansSeuil)"
+   },
+   {
+    "nom": "Bonus exceptionnel 100 € — Galaxy A57",
+    "montant": 100,
+    "reconditionne": false,
+    "debut": "2026-12-11",
+    "fin": "2027-01-05",
+    "modeles": [
+     "^Samsung Galaxy A57\\b"
+    ],
+    "source": "Bonus exceptionnel du 11/12/2026 au 05/01/2027 transmis par Mounir le 17/12/2026",
+    "note": "Sans minimum de valeur pour le mobile repris (voir sansSeuil)"
    }
   ],
   "sunset": {
@@ -295,6 +421,83 @@ window.PRIX_MANUEL = {
     ],
     "match": "Samsung Galaxy Buds\\s?(4 Pro|4|3 FE)\\b",
     "source": "Grille des bonus reprise du 03 au 16/12/2026 transmise par Mounir le 07/12/2026"
+   },
+   {
+    "nom": "Galaxy Watch Ultra (2025) / Ultra2",
+    "montant": 100,
+    "debut": "2026-12-17",
+    "fin": "2027-01-05",
+    "ids": [
+     "acc-samsung-galaxy-watch-ultra-4g",
+     "acc-samsung-galaxy-watch-ultra2-4g"
+    ],
+    "match": "^Samsung Galaxy Watch Ultra",
+    "source": "Grille des bonus reprise du 17/12/2026 au 05/01/2027 transmise par Mounir le 17/12/2026",
+    "note": "Bonus Watch Samsung du 17/12 jusqu'à la fin de la collection"
+   },
+   {
+    "nom": "Galaxy Watch8 Classic",
+    "montant": 80,
+    "debut": "2026-12-17",
+    "fin": "2027-01-05",
+    "ids": [
+     "acc-samsung-galaxy-watch8-classic-4g"
+    ],
+    "match": "^Samsung Galaxy Watch\\s?8 Classic",
+    "source": "Grille des bonus reprise du 17/12/2026 au 05/01/2027 transmise par Mounir le 17/12/2026",
+    "note": "Bonus Watch Samsung du 17/12 jusqu'à la fin de la collection"
+   },
+   {
+    "nom": "Galaxy Watch8 / Watch9",
+    "montant": 50,
+    "debut": "2026-12-17",
+    "fin": "2027-01-05",
+    "ids": [
+     "acc-samsung-galaxy-watch8-4g",
+     "acc-samsung-galaxy-watch8-bluetooth",
+     "acc-samsung-galaxy-watch9-4g-40mm-creme",
+     "acc-samsung-galaxy-watch9-4g-44mm-graphite",
+     "acc-samsung-galaxy-watch9-bluetooth"
+    ],
+    "match": "^Samsung Galaxy Watch\\s?(8|9)(?!\\s*Classic)",
+    "source": "Grille des bonus reprise du 17/12/2026 au 05/01/2027 transmise par Mounir le 17/12/2026",
+    "note": "Bonus Watch Samsung du 17/12 jusqu'à la fin de la collection"
+   },
+   {
+    "nom": "Huawei Watch GT 7 Pro 46 mm (noir)",
+    "montant": 50,
+    "debut": "2026-12-17",
+    "fin": "2027-01-05",
+    "ids": [
+     "acc-huawei-watch-gt-7-pro-bluetooth"
+    ],
+    "match": "^Huawei Watch GT ?7 Pro",
+    "source": "Grille des bonus reprise du 17/12/2026 au 05/01/2027 transmise par Mounir le 17/12/2026"
+   },
+   {
+    "nom": "Huawei Watch Fit 5 Pro (noir) / GT7 41 mm (rose)",
+    "montant": 30,
+    "debut": "2026-12-17",
+    "fin": "2027-01-05",
+    "ids": [
+     "acc-huawei-watch-fit-5-pro-bluetooth",
+     "acc-huawei-watch-gt7-bluetooth"
+    ],
+    "match": "^Huawei Watch (Fit 5 Pro|GT ?7(?! Pro))",
+    "source": "Grille des bonus reprise du 17/12/2026 au 05/01/2027 transmise par Mounir le 17/12/2026"
+   },
+   {
+    "nom": "Galaxy Buds4 Pro / Buds4 / Buds3 FE",
+    "montant": 30,
+    "debut": "2026-12-17",
+    "fin": "2027-01-05",
+    "ids": [
+     "acc-ecouteurs-samsung-galaxy-buds4-pro",
+     "acc-ecouteurs-samsung-galaxy-buds4",
+     "acc-ecouteurs-samsung-galaxy-buds3-fe"
+    ],
+    "match": "Samsung Galaxy Buds\\s?(4 Pro|4|3 FE)\\b",
+    "source": "Grille des bonus reprise du 17/12/2026 au 05/01/2027 transmise par Mounir le 17/12/2026"
    }
   ],
   "sansSeuil": [
@@ -305,6 +508,18 @@ window.PRIX_MANUEL = {
     "modeles": [
      "^Samsung Galaxy S25( 5G\\+?)?$"
     ]
+   },
+   {
+    "nom": "Bonus exceptionnel Galaxy A37 (50 €) et A57 (100 €) : pas de minimum de valeur pour le mobile repris",
+    "debut": "2026-12-11",
+    "fin": "2027-01-05",
+    "samsungNeuf": true,
+    "modeles": [
+     "^Samsung Galaxy A37\\b",
+     "^Samsung Galaxy A57\\b"
+    ],
+    "source": "Bonus exceptionnel du 11/12/2026 au 05/01/2027 transmis par Mounir le 17/12/2026",
+    "note": "Exception écrite sur la grille (« Pas de minimum de valeur pour bonus Galaxy A37 50 € et A57 100 € ») : samsungNeuf = autorisé pour un Samsung neuf, qui sinon a toujours un minimum."
    }
   ]
  },
