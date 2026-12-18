@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Simu mobile">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Simulateur mobile</title>
+<style>
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body{ margin:0; min-height:100%; background:#000; color:#fff; font:16px/1.4 Helvetica, Arial, sans-serif; }
+.cx{ max-width:420px; margin:0 auto; padding:calc(40px + env(safe-area-inset-top, 0px)) 22px 30px; }
+.logo{ width:56px; height:56px; border-radius:14px; background:#FF7900; color:#000; display:grid; place-items:center; font-weight:800; font-size:30px; margin-bottom:18px; }
+h1{ font-size:24px; margin:0 0 4px; } .sub{ color:#bdbdbd; font-size:14px; margin-bottom:26px; }
+label{ display:block; font-size:13px; font-weight:700; color:#bdbdbd; margin:14px 0 6px; }
+.mail{ display:flex; align-items:center; background:#fff; border-radius:12px; overflow:hidden; }
+.mail input{ flex:1; min-width:0; border:0; }
+.mail span{ color:#595959; padding-right:12px; font-size:15px; }
+input{ width:100%; height:50px; border:0; border-radius:12px; padding:0 14px; font-size:17px; background:#fff; color:#000; }
+input:focus{ outline:3px solid #FF7900; outline-offset:0; }
+.mail:focus-within{ outline:3px solid #FF7900; } .mail input:focus{ outline:none; }
+button{ width:100%; height:52px; border:0; border-radius:12px; background:#FF7900; color:#000; font-weight:800; font-size:17px; margin-top:22px; }
+button:disabled{ opacity:.6; }
+.err{ color:#ff8a80; font-size:14px; min-height:20px; margin-top:12px; }
+.wait{ display:none; color:#bdbdbd; font-size:14px; margin-top:12px; align-items:center; gap:10px; }
+.busy .wait{ display:flex; }
+.sp{ width:18px; height:18px; border:3px solid #333; border-top-color:#FF7900; border-radius:50%; animation:sp 1s linear infinite; flex:none; }
+@keyframes sp{ to{ transform:rotate(360deg); } }
+.note{ color:#8f8f8f; font-size:12.5px; margin-top:28px; line-height:1.5; }
+.shake{ animation:sh .35s; } @keyframes sh{ 25%{ transform:translateX(-6px); } 75%{ transform:translateX(6px); } }
+</style>
+</head>
+<body>
+<div class="cx" id="cx">
+  <div class="logo">S</div>
+  <h1>Simulateur mobile</h1>
+  <div class="sub">Accès réservé — identifiants Simultoo</div>
+  <form id="f" autocomplete="on">
+    <label for="mail">Adresse Orange</label>
+    <div class="mail"><input id="mail" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="prenom.nom"><span>@orange.com</span></div>
+    <label for="mdp">Mot de passe Simultoo</label>
+    <input id="mdp" name="password" type="password" autocomplete="current-password">
+    <button id="go" type="submit">Se connecter</button>
+    <div class="wait"><span class="sp"></span><span id="waitMsg">Vérification…</span></div>
+    <div class="err" id="err"></div>
+  </form>
+  <div class="note">Mêmes adresse et mot de passe que Simultoo. La connexion reste ouverte jusqu'à la fin de la journée.<br>Mot de passe oublié : demandez-en un nouveau depuis la page de connexion de Simultoo.</div>
+</div>
+<script>
+(function(){
+"use strict";
+// Connexion avec les accès individuels de Simultoo (acces.js, publié à côté de prix-omni.js).
+// Rien de secret dans cette page : l'application (app.enc) est chiffrée avec la clé des accès, qu'on ne peut ouvrir
+// qu'avec un mot de passe valide. On essaie le mot de passe sur les coffrets de la liste, puis on vérifie que l'adresse
+// saisie est bien celle du coffret ouvert (avec l'étiquette, calculée grâce à un élément contenu dans app.enc).
+const ACCES_URL = "../acces.js", APP_URL = "app.enc";
+const AAD_APP = new TextEncoder().encode("simultoo-mobile-v1");
+const SESSION = "simultooMobile.session", DERNIER = "simultooMobile.dernier", ETIQ = "simultooMobile.e";
+const $ = id => document.getElementById(id), enc = new TextEncoder(), dec = new TextDecoder();
+const cx = $("cx"), err = $("err"), mailIn = $("mail"), pwIn = $("mdp");
+const b64ToBytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const bytesToB64 = b => { let s = ""; b.forEach(x => s += String.fromCharCode(x)); return btoa(s); };
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+function normMdp(s){ return (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+function normMail(s){ s = (s || "").trim().toLowerCase(); if(s && s.indexOf("@") < 0) s += "@orange.com"; return s; }
+const mailValide = s => /^[a-z0-9._%+-]+@orange\.com$/.test(s);
+function prenomDe(mail){ const p = (mail || "").split("@")[0].split(".").filter(x => x && x !== "ext"); if(p.length < 2) return "";
+  return p[0].replace(/[0-9_]+/g, "").split("-").filter(Boolean).map(x => x.charAt(0).toUpperCase() + x.slice(1)).join("-"); }
+const finJournee = () => { const d = new Date(); d.setHours(23, 59, 59, 0); return d.getTime(); };
+const ls = {get: k => { try{ return localStorage.getItem(k); }catch(e){ return null; } }, set: (k, v) => { try{ localStorage.setItem(k, v); }catch(e){} }, del: k => { try{ localStorage.removeItem(k); }catch(e){} }};
+
+async function lireTexte(url){
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
+  try{ const r = await fetch(url + "?t=" + Date.now(), {cache:"no-store", referrerPolicy:"no-referrer", signal:ctl.signal}); if(!r.ok) throw new Error("HTTP " + r.status); return r; }
+  finally{ clearTimeout(to); }
+}
+async function chargerAcces(){
+  let t;
+  try{ t = await (await lireTexte(ACCES_URL)).text(); }
+  catch(e){ const c = await caches.match(ACCES_URL, {ignoreSearch:true}).catch(() => null); if(!c) throw e; t = await c.text(); }   // hors ligne : dernière copie
+  const L = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
+  if(!L || !L.u || !L.it) throw new Error("liste illisible");
+  return L;
+}
+async function chargerApp(){ return new Uint8Array(await (await lireTexte(APP_URL)).arrayBuffer()); }
+async function cleDerivee(mdp, sel, it){
+  const base = await crypto.subtle.importKey("raw", enc.encode(normMdp(mdp)), "PBKDF2", false, ["deriveBits"]);
+  return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2", salt:sel, iterations:it, hash:"SHA-256"}, base, 256));
+}
+async function ouvrirCoffret(c, etiq, dk){
+  const b = b64ToBytes(c), k = await crypto.subtle.importKey("raw", dk, "AES-GCM", false, ["decrypt"]);
+  return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM", iv:b.slice(16, 28), additionalData:enc.encode(etiq)}, k, b.slice(28)));
+}
+const contenu = (b, mail) => ({K: b.slice(0, 32), prenom: dec.decode(b.slice(32)).trim() || prenomDe(mail)});
+async function prenomAJour(A, etiq, C){
+  try{ const p = A.p && A.p[etiq]; if(!p) return C;
+    const b = b64ToBytes(p), k = await crypto.subtle.importKey("raw", C.K, "AES-GCM", false, ["decrypt"]);
+    const t = dec.decode(new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM", iv:b.slice(0, 12), additionalData:enc.encode("prenom:" + etiq)}, k, b.slice(12)))).trim();
+    return t ? {K: C.K, prenom: t} : C; }catch(e){ return C; }
+}
+async function ouvrirApp(K, b){
+  if(b[0] !== 83 || b[1] !== 77 || b[2] !== 77 || b[3] !== 49) throw new Error("format");   // « SMM1 »
+  const k = await crypto.subtle.importKey("raw", K, "AES-GCM", false, ["decrypt"]);
+  const plain = await crypto.subtle.decrypt({name:"AES-GCM", iv:b.slice(4, 16), additionalData:AAD_APP}, k, b.slice(16));
+  return JSON.parse(await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+}
+async function etiquette(poivreB64, mail){
+  const k = await crypto.subtle.importKey("raw", b64ToBytes(poivreB64), {name:"HMAC", hash:"SHA-256"}, false, ["sign"]);
+  return hex(await crypto.subtle.sign("HMAC", k, enc.encode(mail))).slice(0, 32);
+}
+function lancer(V, mail, prenom){
+  const info = {utilisateur: mail, prenom: prenom || ""};
+  const inj = "<script>window.SIMULTOO_BUNDLE=" + JSON.stringify(info).replace(/</g, "\\u003c") + ";" +
+    "window.simultooDeconnexion=function(){try{localStorage.removeItem(" + JSON.stringify(SESSION) + ");}catch(e){}setTimeout(function(){location.reload();},150);};<\/script>";
+  const html = V.app.replace(/<head[^>]*>/i, m => m + inj);
+  document.open(); document.write(html); document.close();
+}
+function occupe(on, msg){ cx.classList.toggle("busy", !!on); if(msg) $("waitMsg").textContent = msg; $("go").disabled = !!on; }
+function erreur(t){ occupe(false); err.textContent = t; cx.classList.remove("shake"); void cx.offsetWidth; cx.classList.add("shake"); }
+
+async function seConnecter(ev){
+  ev.preventDefault(); err.textContent = "";
+  const mail = normMail(mailIn.value.replace(/@.*$/, "")), mdp = pwIn.value;
+  if(!mailValide(mail)) return erreur("Saisissez votre adresse Orange (prenom.nom).");
+  if(!normMdp(mdp)) return erreur("Saisissez votre mot de passe Simultoo.");
+  occupe(true, "Vérification…");
+  let A, appB;
+  try{ [A, appB] = await Promise.all([chargerAcces(), chargerApp()]); }
+  catch(e){ return erreur("Impossible de vérifier les accès : vérifiez la connexion internet, puis réessayez."); }
+  const it = A.it, sels = {}, essai = async e => { const c = A.u[e]; const dk = await cleDerivee(mdp, b64ToBytes(c).slice(0, 16), it); return {e, dk, b: await ouvrirCoffret(c, e, dk)}; };
+  // 1) un coffret qui s'ouvre avec ce mot de passe (le dernier utilisé sur ce téléphone d'abord, puis les autres par lots)
+  let ordre = Object.keys(A.u); const pref = ls.get(ETIQ); if(pref && A.u[pref]) ordre = [pref].concat(ordre.filter(x => x !== pref));
+  let ok = null;
+  for(let i = 0; i < ordre.length && !ok; i += 6){
+    occupe(true, i ? "Vérification… (première connexion sur ce téléphone, quelques secondes)" : "Vérification…");
+    ok = await Promise.any(ordre.slice(i, i + 6).map(essai)).catch(() => null);
+  }
+  if(!ok) return erreur("Adresse ou mot de passe incorrect.");
+  // 2) l'application, puis l'adresse : l'étiquette de l'adresse saisie doit être celle d'un coffret qui s'ouvre avec ce mot de passe
+  let V; try{ V = await ouvrirApp(ok.b.slice(0, 32), appB); }catch(e){ return erreur("Le simulateur n'a pas pu s'ouvrir. Réessayez."); }
+  const etiq = await etiquette(V.poivre, mail);
+  if(!A.u[etiq]) return erreur("Adresse ou mot de passe incorrect.");
+  if(etiq !== ok.e){ try{ ok = await essai(etiq); }catch(e){ return erreur("Adresse ou mot de passe incorrect."); } }
+  const C = await prenomAJour(A, etiq, contenu(ok.b, mail));
+  ls.set(SESSION, JSON.stringify({e: etiq, k: bytesToB64(ok.dk), m: mail, exp: finJournee()})); ls.set(DERNIER, mail); ls.set(ETIQ, etiq);
+  occupe(true, "Ouverture…");
+  lancer(V, mail, C.prenom);
+}
+// Connexion du jour : rien à saisir, mais l'accès est revérifié à chaque ouverture (retrait ou nouveau mot de passe = reconnexion)
+async function reprendre(){
+  let s = null; try{ s = JSON.parse(ls.get(SESSION) || "null"); }catch(e){}
+  if(!s || !(s.exp > Date.now())) return false;
+  occupe(true, "Ouverture…");
+  let A, appB;
+  try{ [A, appB] = await Promise.all([chargerAcces(), chargerApp()]); }
+  catch(e){ occupe(false); err.textContent = "Impossible de vérifier les accès : vérifiez la connexion internet, puis réessayez."; return true; }
+  try{
+    const c = A.u[s.e]; if(!c){ ls.del(SESSION); occupe(false); err.textContent = "Votre accès a été retiré ou n'existe plus."; return true; }
+    const C = await prenomAJour(A, s.e, contenu(await ouvrirCoffret(c, s.e, b64ToBytes(s.k)), s.m));
+    lancer(await ouvrirApp(C.K, appB), s.m, C.prenom); return true;
+  }catch(e){ ls.del(SESSION); occupe(false); err.textContent = "Votre mot de passe a changé : reconnectez-vous."; return true; }
+}
+$("f").addEventListener("submit", ev => seConnecter(ev).catch(() => erreur("Une erreur est survenue. Réessayez.")));
+mailIn.addEventListener("input", () => { if(/@/.test(mailIn.value)) mailIn.value = mailIn.value.replace(/@.*$/, ""); });
+if("serviceWorker" in navigator && location.protocol === "https:"){ try{ navigator.serviceWorker.register("sw.js").catch(() => {}); }catch(e){} }
+if(!window.crypto || !crypto.subtle || typeof DecompressionStream === "undefined" || !Promise.any){
+  erreur("Ce navigateur est trop ancien : mettez à jour le téléphone (iOS 16.4 ou plus récent, ou Chrome à jour).");
+} else {
+  const m = ls.get(DERNIER); if(m) mailIn.value = m.replace(/@orange\.com$/, "");
+  reprendre().then(r => { if(!r && !mailIn.value) mailIn.focus(); });
+}
+})();
+</script>
+</body>
+</html>
