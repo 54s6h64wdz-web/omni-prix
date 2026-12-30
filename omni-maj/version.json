@@ -1,7 +1,7 @@
 {
-  "version": "1.6.34",
-  "zip": "omni-v1.6.34.zip",
-  "sha256": "6cae04833dccd26c1a4faab69516a8dd5af8c1f504458d499a011ad50fd32443",
-  "date": "2026-12-13",
-  "notes": "Historique des prix (mobiles et accessoires) tenu par OMNI et publié chaque matin dans prix-historique.js ; un prix à 0 € = pas de donnée"
+  "version": "1.6.35",
+  "zip": "omni-v1.6.35.zip",
+  "sha256": "dae7615162cddfc4383cc6361b92e59dfef63496f402e70c7f7d20660b63fafc",
+  "date": "2026-12-30",
+  "notes": "Fiche technique des mobiles Orange (écran, batterie, photo, processeur…) relevée chaque matin et publiée dans prix-omni.js, pour comparer deux mobiles dans Simultoo"
 }
