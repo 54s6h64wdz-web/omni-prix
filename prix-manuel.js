@@ -13,7 +13,7 @@
 // bonusReprise (07/12/2026) : grille du 03 au 16/12/2026 ; Sunset jusqu'au 05/01/2027. fraicheur (08/12/2026) : bonus du site comptés seulement si relevés au dernier passage d'OMNI ; fin de vie après 7 jours d'absence.
 window.PRIX_MANUEL = {
  "format": 1,
- "majLe": "2026-12-17",
+ "majLe": "2026-12-30",
  "auteur": "Mounir (ajouts manuels, saisis par Claude)",
  "sources": [
   "Kit de com équipements Black Friday 2026 (DCGP, 06/11/2026) et ses 2 feuilles de calcul",
@@ -27,7 +27,8 @@ window.PRIX_MANUEL = {
   "EAN des articles maison (étiquette Zagg Ultra Eco, Configuration experte mobile), transmis par Mounir le 03/12/2026",
   "Panneau 3+1 (articles à 1 € et à 19 € comme 4e accessoire, avec leurs EAN), transmis par Mounir le 05/12/2026",
   "Grille des bonus reprise du 03 au 16/12/2026 (et opération Sunset jusqu'au 05/01/2027), transmise par Mounir le 07/12/2026",
-  "Grille des bonus reprise du 17/12/2026 au 05/01/2027 et bonus exceptionnel du 11/12/2026 au 05/01/2027, transmis par Mounir le 17/12/2026"
+  "Grille des bonus reprise du 17/12/2026 au 05/01/2027 et bonus exceptionnel du 11/12/2026 au 05/01/2027, transmis par Mounir le 17/12/2026",
+  "Grille des bonus reprise du 06 au 19/01/2027 transmise par Mounir le 30/12/2026"
  ],
  "bonusReprise": {
   "seuils": {
@@ -263,6 +264,101 @@ window.PRIX_MANUEL = {
     ],
     "source": "Bonus exceptionnel du 11/12/2026 au 05/01/2027 transmis par Mounir le 17/12/2026",
     "note": "Sans minimum de valeur pour le mobile repris (voir sansSeuil)"
+   },
+   {
+    "nom": "Bonus reprise 200 € — Pixel 11 Pro Fold, 11 Pro XL (janvier)",
+    "montant": 200,
+    "reconditionne": false,
+    "debut": "2027-01-06",
+    "fin": "2027-01-19",
+    "modeles": [
+     "^Google Pixel 11 Pro Fold\\b",
+     "^Google Pixel 11 Pro XL\\b"
+    ],
+    "source": "Grille des bonus reprise du 06 au 19/01/2027 transmise par Mounir le 30/12/2026"
+   },
+   {
+    "nom": "Bonus reprise 150 € — Pixel 11 Pro, Find X10 Pro Max (janvier)",
+    "montant": 150,
+    "reconditionne": false,
+    "debut": "2027-01-06",
+    "fin": "2027-01-19",
+    "modeles": [
+     "^Google Pixel 11 Pro(?!\\s*(Fold|XL))\\b",
+     "^Oppo Find X10 Pro Max\\b"
+    ],
+    "source": "Grille des bonus reprise du 06 au 19/01/2027 transmise par Mounir le 30/12/2026"
+   },
+   {
+    "nom": "Bonus reprise 100 € — edge 70, Signature, Signature 27, Xiaomi 18 Pro Max, Pixel 11",
+    "montant": 100,
+    "reconditionne": false,
+    "debut": "2027-01-06",
+    "fin": "2027-01-19",
+    "modeles": [
+     "^Motorola (moto )?edge 70(?!\\s*fusion)\\b",
+     "^Motorola (moto )?Signature\\b",
+     "^Xiaomi 18 Pro Max\\b",
+     "^Google Pixel 11(?!\\s*(Pro|a))\\b"
+    ],
+    "source": "Grille des bonus reprise du 06 au 19/01/2027 transmise par Mounir le 30/12/2026"
+   },
+   {
+    "nom": "Bonus reprise 90 € — iPhone 18 Pro, 18 Pro Max",
+    "montant": 90,
+    "reconditionne": false,
+    "debut": "2027-01-06",
+    "fin": "2027-02-17",
+    "modeles": [
+     "^Apple iPhone 18 Pro\\b"
+    ],
+    "source": "Grille des bonus reprise du 06 au 19/01/2027 transmise par Mounir le 30/12/2026",
+    "note": "Bonus de collection, du 06/01 au 17/02/2027 — mobile repris d'une valeur de 10 € et plus"
+   },
+   {
+    "nom": "Bonus reprise 80 € — Xiaomi 17 Ultra (janvier)",
+    "montant": 80,
+    "reconditionne": false,
+    "debut": "2027-01-06",
+    "fin": "2027-01-19",
+    "modeles": [
+     "^Xiaomi 17 Ultra\\b"
+    ],
+    "source": "Grille des bonus reprise du 06 au 19/01/2027 transmise par Mounir le 30/12/2026"
+   },
+   {
+    "nom": "Bonus reprise 50 € — Honor, Motorola, Xiaomi, Samsung, Pixel 10a (janvier)",
+    "montant": 50,
+    "reconditionne": false,
+    "debut": "2027-01-06",
+    "fin": "2027-01-19",
+    "modeles": [
+     "^HONOR 600( 5G\\+?)?$",
+     "^HONOR Magic ?8 Lite\\b",
+     "^Motorola (moto )?edge 70 fusion\\b",
+     "^Xiaomi 17T\\b",
+     "^Xiaomi 18 Pro(?!\\s*Max)\\b",
+     "^Xiaomi (REDMI )?Note 17 Pro\\b",
+     "^Samsung Galaxy Z Flip ?8\\b",
+     "^Samsung Galaxy Z Fold ?8\\b",
+     "^Samsung Galaxy S26\\b",
+     "^Samsung Galaxy A57\\b",
+     "^Google Pixel 10a\\b"
+    ],
+    "source": "Grille des bonus reprise du 06 au 19/01/2027 transmise par Mounir le 30/12/2026",
+    "note": "HON 600, HON MAGIC8LIT ; MOT EDGE70FUS ; Xiaomi 17T, 17T Pro, 18 Pro, Redmi Note 17 Pro Max, Redmi Note 17 Pro 5G ; Z Flip8, Z Fold8, Z Fold8 Ultra, S26, S26 Plus, S26 Ultra, S26 FE, A57 5G (de nouveau 1 € minimum) ; Pixel 10A"
+   },
+   {
+    "nom": "Bonus reprise 50 € — iPhone 13 reconditionné",
+    "montant": 50,
+    "reconditionne": true,
+    "debut": "2027-01-06",
+    "fin": "2027-01-19",
+    "modeles": [
+     "^Apple iPhone 13( 5G\\+?)?$"
+    ],
+    "source": "Grille des bonus reprise du 06 au 19/01/2027 transmise par Mounir le 30/12/2026",
+    "note": "REC IPH 13 (modèle de base), bonus spécifique à la période — le REC IPH 15 n'est plus dans la grille"
    }
   ],
   "sunset": {
@@ -498,6 +594,58 @@ window.PRIX_MANUEL = {
     ],
     "match": "Samsung Galaxy Buds\\s?(4 Pro|4|3 FE)\\b",
     "source": "Grille des bonus reprise du 17/12/2026 au 05/01/2027 transmise par Mounir le 17/12/2026"
+   },
+   {
+    "nom": "Galaxy Watch Ultra (2025) / Ultra2",
+    "montant": 100,
+    "debut": "2027-01-06",
+    "fin": "2027-01-19",
+    "ids": [
+     "acc-samsung-galaxy-watch-ultra-4g",
+     "acc-samsung-galaxy-watch-ultra2-4g"
+    ],
+    "match": "^Samsung Galaxy Watch Ultra",
+    "source": "Grille des bonus reprise du 06 au 19/01/2027 transmise par Mounir le 30/12/2026"
+   },
+   {
+    "nom": "Galaxy Watch8 Classic",
+    "montant": 80,
+    "debut": "2027-01-06",
+    "fin": "2027-01-19",
+    "ids": [
+     "acc-samsung-galaxy-watch8-classic-4g"
+    ],
+    "match": "^Samsung Galaxy Watch\\s?8 Classic",
+    "source": "Grille des bonus reprise du 06 au 19/01/2027 transmise par Mounir le 30/12/2026"
+   },
+   {
+    "nom": "Galaxy Watch8 / Watch9",
+    "montant": 50,
+    "debut": "2027-01-06",
+    "fin": "2027-01-19",
+    "ids": [
+     "acc-samsung-galaxy-watch8-4g",
+     "acc-samsung-galaxy-watch8-bluetooth",
+     "acc-samsung-galaxy-watch9-4g-40mm-creme",
+     "acc-samsung-galaxy-watch9-4g-44mm-graphite",
+     "acc-samsung-galaxy-watch9-bluetooth"
+    ],
+    "match": "^Samsung Galaxy Watch\\s?(8|9)(?!\\s*Classic)",
+    "source": "Grille des bonus reprise du 06 au 19/01/2027 transmise par Mounir le 30/12/2026"
+   },
+   {
+    "nom": "Galaxy Buds4 Pro / Buds4 / Buds3 FE / Buds On",
+    "montant": 30,
+    "debut": "2027-01-06",
+    "fin": "2027-01-19",
+    "ids": [
+     "acc-ecouteurs-samsung-galaxy-buds4-pro",
+     "acc-ecouteurs-samsung-galaxy-buds4",
+     "acc-ecouteurs-samsung-galaxy-buds3-fe"
+    ],
+    "match": "Samsung Galaxy Buds\\s?(4 Pro|4|3 FE|On)\\b",
+    "source": "Grille des bonus reprise du 06 au 19/01/2027 transmise par Mounir le 30/12/2026",
+    "note": "Buds On : sortie vers mi-janvier 2027, compté dès qu'ils sont au catalogue"
    }
   ],
   "sansSeuil": [
