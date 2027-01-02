@@ -13,7 +13,7 @@
 // bonusReprise (07/12/2026) : grille du 03 au 16/12/2026 ; Sunset jusqu'au 05/01/2027. fraicheur (08/12/2026) : bonus du site comptés seulement si relevés au dernier passage d'OMNI ; fin de vie après 7 jours d'absence.
 window.PRIX_MANUEL = {
  "format": 1,
- "majLe": "2026-12-30",
+ "majLe": "2027-01-02",
  "auteur": "Mounir (ajouts manuels, saisis par Claude)",
  "sources": [
   "Kit de com équipements Black Friday 2026 (DCGP, 06/11/2026) et ses 2 feuilles de calcul",
@@ -35,7 +35,8 @@ window.PRIX_MANUEL = {
    "Apple": 10,
    "Samsung": 1,
    "autres": 0,
-   "reconditionne": 0
+   "reconditionne": 0,
+   "montres": 0
   },
   "maxParPanier": 2,
   "regle": "1 bonus « smartphone » maximum par mobile acheté et mobile repris. Bonus accessoires et objets connectés : en boutique uniquement (grille seulement), seuls ou cumulables avec un bonus smartphone. v247/v248 — Fraîcheur : le bonus affiché sur orange.fr (prix-omni.js) compte si sa période « valable du … au … » couvre le jour même, même si la fiche n'est plus relevée ou si la grille suivante n'est pas arrivée ; sans période affichée, seulement si la fiche a été relevée au dernier passage d'OMNI (passage de moins de « fraicheur.omniMaxHeures »). Les lignes « mobiles » (grilles transmises par Mounir, avec leurs dates) confirment le bonus, ou le donnent quand la fiche n'est pas fraîche (mobile plus relevé). Site frais et grille différents : le montant le plus bas. Aucune source sûre : pas de bonus (« non confirmé ») — dans le doute, on annonce plus cher. « sansSeuil » : mobiles sans minimum de valeur pour le mobile repris — jamais pour un Samsung neuf (toujours un minimum), sauf exception écrite sur la grille officielle (« samsungNeuf »: true, ex. Galaxy A37 / A57 du 11/12/2026 au 05/01/2027).",
